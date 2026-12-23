@@ -1,0 +1,23 @@
+
+\subsection{Environment}
+
+A manufacturer buys a single critical input over $T$ weeks at weekly demand $D$. Suppliers are indexed by $i=1,\ldots,n$ and located in regions $r(i)\in\mathcal{R}$. Each supplier has weekly capacity $K_i$, lead time $L_i$ and base price $p_i$. A disruption is a Bernoulli event with supplier-specific probability $v_i$, regional probability $w_{r(i)}$ and global probability $u$. The three levels are independent renewal processes. A supplier is available in a week only if none of its three levels is disrupted. The pairwise outage probability between suppliers $i$ and $j$ is
+\[
+\Gamma_{ij}=u+w_{r(i)}\mathbf{1}_{r(i)=r(j)}+v_i\mathbf{1}_{i=j},
+\]
+with diagonal $\Gamma_{ii}=u+w_{r(i)}+v_i$. The vector $\mathbf{s}$ holds volume shares; ESC $=1/(\mathbf{s}^{\top}\Gamma\mathbf{s})$ is the effective source count. The supply matrix $A\in\{0,1\}^{n\times n}$ encodes substitutability: $A_{ij}=1$ if supplier $i$ can serve an order intended for $j$.
+
+\subsection{First-stage decisions}
+
+The firm chooses, before seeing any shock, a supplier set $y_i\in\{0,1\}$, a weekly contracted volume $x_{ij}\ge 0$ from supplier $i$ for orders intended for $j$, a buffer stock $B\ge 0$, and an emergency capacity $E\ge 0$ at premium $p_e$. Qualification charges $f_i$ and volume discounts $\delta_i$ enter the first-stage cost. The total contracted volume must cover demand: $\sum_{i,j}x_{ij}\ge D$. The first-stage cost is
+\[
+C_1=\sum_i f_i y_i+\sum_{i,j}(p_i-\delta_i)x_{ij}+hB+c_e E.
+\]
+
+\subsection{Second-stage recourse}
+
+In each week, after the shock is revealed, the firm draws on contracted volume, tops up at a spot premium $\sigma$ when the flexibility clause allows, calls on the emergency source, serves demand from stock and absorbs any shortfall at penalty $\pi$. The recourse cost in week $t$ is $C_{2,t}$. The objective is
+\[
+\min\;\mathbb{E}\left[C_1+\sum_{t=1}^T C_{2,t}\right],
+\]
+subject to the flow-balance, capacity and availability constraints implied by $A$ and $\Gamma$. The formulation is a two-stage mixed-integer stochastic program with two binaries per supplier.\newline
