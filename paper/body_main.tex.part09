@@ -1,0 +1,5 @@
+cent reviews find hundreds of metrics and many indirect proxies \citep{resiliencemetrics2024}. \citet{luecker2025} ask which levers are dedicated to resilience rather than dual purpose. The tools we use are sample average approximation \citep{kleywegt2002}, CVaR \citep{rockafellar2000,artzner1999} and distributionally robust optimisation with moment, $\phi$-divergence and Wasserstein sets \citep{delage2010,bental2013,mohajerin2018}, applied to resilient supplier selection \citep{wasserstein2026ssao}, dual-sourcing inventory \citep{wasserstein2024dual} and mitigation--recovery investment \citep{wasserstein2022recovery}. We use $\epsilon$-contamination because its worst-case expectation is $(1-\epsilon)\E_{\hat P}[C]+\epsilon\max_s C_s$ and the model stays a mixed-integer linear program.
+
+\subsection{Network exposure, empirical evidence and positioning}
+
+Production-network studies trace shocks through firm linkages \citep{carvalho2021,barrot2016,inoue2019,inoue2023,kashiwagi2021,baldwin2
