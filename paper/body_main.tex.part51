@@ -1,0 +1,5 @@
+he same three candidates all reduce HHI, yet only the European source crosses a correlation boundary.
+
+A larger move makes the same point. Suppose the firm shifts 10 percentage points of its volume from its largest source (Malaysia, 26.8\% of imports) to a new European source. HHI falls from 0.137 to 0.103. ESC rises only from 1.86 to 1.97, because most of the remaining volume is still in the two Asian regions. The firm has bought more apparent diversification than real independence. Under this correlation structure ESC cannot exceed $1/\rho_c=2.78$, even with perfectly even cross-region shares. To move above 1.97, the firm would need to shift a much larger share into Europe or North America, or hold more inventory.
+
+The example is illustrative: it uses calibrated regional correlations rather than estimated US outage correlations, and treats import shares as firm purchase shares. It shows how a manager can screen a proposal with shares, regions and a correlation estimate. A full loss m
