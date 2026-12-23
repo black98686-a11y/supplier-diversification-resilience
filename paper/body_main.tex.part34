@@ -1,0 +1,5 @@
+{HHI}$. The dashed line is an illustrative 0.25 reference level. The figure shows that import bases with similar HHI can have very different regional profiles.}\label{fig:conc}\end{figure}
+
+Table~\ref{tab:conc} and Figure~\ref{fig:conc} show why the measurement problem is real. The United States looks diversified: 22 partners above 0.1\% of imports, HHI 0.137, effective count 7.3. Japan looks concentrated: HHI 0.404, effective count 2.5. Yet the top five US sources---Malaysia 26.8\%, Other Asia (chiefly Taiwan) 20.3\%, Korea 6.7\%, Israel 5.8\% and China 5.1\%---are overwhelmingly Asian, and 59\% of US imports come from four partners in East and Southeast Asia. The Netherlands has HHI 0.085 and effective count 11.8, with largest sources in Germany, the Philippines and Malaysia. HHI measures how evenly purchases are spread; it does not measure how independently they fail.
+
+To quantify the difference we apply the block-equicorrelated formula of Proposition~\ref{prop:esc}(iv) to the bilat
