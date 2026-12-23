@@ -1,0 +1,13 @@
+tions.
+
+\begin{definition}[Shock process]\label{def:shock}
+At the start of each week, a \emph{global} shock starts with probability $p_g$, a \emph{regional} shock in region $r$ starts with probability $p_r$, and a \emph{supplier-specific} shock for supplier $i$ starts with probability $p_i$. A shock that starts in week $t$ has duration $\tau$ drawn uniformly from $[\underline\tau,\overline\tau]$ and severity $\sigma$ drawn from a distribution on $(0,1]$. Supplier $i$'s available capacity in week $t$ is
+\begin{equation}
+A_{it} = K_i\Big(1-\max\big\{G_t\sigma_g,\; R_{r(i),t}\sigma_r,\; I_{it}\sigma_i\big\}\Big)^{+},
+\end{equation}
+where $G_t,R_{rt},I_{it}\in\{0,1\}$ indicate active shocks. The realised lead time for an order placed with $i$ in week $t$ is $\ell_{it}=\ell_i+\xi_{it}+\Delta_{it}$, with $\xi$ a lead-time jitter and $\Delta\ge0$ an additional delay when the supplier is impaired.
+\end{definition}
+
+The correlation between two suppliers' outage indicators is
+\begin{equation}
+\r
