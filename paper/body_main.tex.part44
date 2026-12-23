@@ -1,0 +1,7 @@
+sification versus four sources, whose CVaR interval (USD 54.45--55.15m) lies entirely above the four-source interval.
+
+The mean-optimal policy deserves a closer look, though its exact support should not be over-read. At the baseline seed and $S=40$ the optimiser chooses CN1 and CN2---84.3k and 7.2k units per week---with HHI 0.855 and ESC 1.02. Expected cost is USD 37.31m, within 4.2\% of every other mean-optimal draw, and its tail (USD 59.81m) is 18.6\% worse than the four-source archetype. \supptable{S7}{tab:seeds} shows that support moves with the draw---one to four sources at $S=40$, two or three at $S=200$---but exposure does not: every mean-optimal draw stays at ESC$\le1.23$, and every diversified policy has a lower tail than every concentrated one.
+
+\subsection{The cost of resilience}
+
+Table~\ref{tab:frontier} and Figure~\ref{fig:frontier} trace the portfolios chosen as $\lambda$ rises. The sequence has a sharp knee. At $\lambda=0.2$ the optimal portfolio is a four-source configu
