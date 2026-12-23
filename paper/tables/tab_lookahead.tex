@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Operating rules compared conditional on the same first-stage contract (support, committed volumes, buffer and emergency reserve). Myopic is the stationary rule used in the main tables. Lookahead is a receding-horizon LP that re-solves the remaining-horizon operational plan every week from the observed inventory, pipeline and current capacity, using expected future conditions from the training sample, and applies only the current-week decision. Clairvoyant is a deterministic LP over the full realised 26-week path. All rules are evaluated on the same 3000 independent simulated years (seed 987654321) and share the same first-stage cost. Mean and CVaR$_{95}$ are USD m; fill is the fraction of demand served.}\label{tab:lookahead}
+\begin{tabular}{@{}l r rrr rrr rrr@{}}\toprule
+ & & \multicolumn{3}{c}{Myopic} & \multicolumn{3}{c}{Lookahead} & \multicolumn{3}{c}{Clairvoyant}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Portfolio & $n$ & Mean & CVaR$_{95}$ & Fill & Mean & CVaR$_{95}$ & Fill & Mean & CVaR$_{95}$ & Fill\\\midrule
+CN1 & 1 & 37.89 & 65.32 & 0.986 & 36.35 & 67.33 & 0.980 & 31.04 & 55.18 & 0.999 \\
+CN1+CN2 & 2 & 37.48 & 58.84 & 0.990 & 35.94 & 61.61 & 0.984 & 30.99 & 50.10 & 1.000 \\
+CN1+KR & 2 & 38.29 & 57.66 & 0.990 & 37.27 & 62.38 & 0.980 & 31.96 & 50.87 & 0.999 \\
+CN1+KR+TW+US & 4 & 40.62 & 50.82 & 0.996 & 38.88 & 56.63 & 0.987 & 34.39 & 46.81 & 1.000 \\
+ALL & 6 & 51.64 & 54.72 & 0.999 & 46.10 & 62.32 & 0.987 & 39.34 & 42.49 & 1.000 \\
+\bottomrule
+\end{tabular}\end{table}

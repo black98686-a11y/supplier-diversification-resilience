@@ -1,0 +1,12 @@
+\begin{table}[htbp]\centering\small
+\caption{Optimisation sample size and the value of the stochastic solution. All policies evaluated on the same 3{,}000-year out-of-sample sample. The table shows that small optimisation samples produce unstable portfolio choices.}\label{tab:stab}
+\begin{tabular}{llrrrr}\toprule
+Optimisation & Portfolio chosen & HHI & $E[\text{cost}]$ & CVaR$_{95}$ & Fill \\
+sample & & & (USD m) & (USD m) & (\%) \\\midrule
+$S=15$ & CN1+CN2 & 0.945 & 37.85 & 65.18 & 98.3 \\
+$S=25$ & CN1 & 1.000 & 37.99 & 67.39 & 98.1 \\
+$S=50$ & CN1+CN2 & 0.855 & 37.33 & 59.79 & 99.0 \\
+$S=100$ & CN1+CN2 & 0.860 & 37.80 & 59.84 & 99.0 \\
+Expected-value policy & CN1 & 1.000 & 38.61 & 73.19 & 96.9 \\
+\bottomrule
+\end{tabular}\end{table}
