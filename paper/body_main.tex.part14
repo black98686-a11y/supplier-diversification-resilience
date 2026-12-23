@@ -1,0 +1,7 @@
+ho_{ij}=\frac{\Pr(\text{both down})-\pi_i\pi_j}{\sqrt{\pi_i(1-\pi_i)\pi_j(1-\pi_j)}},
+\end{equation}
+with $\pi_i=\Pr(A_{it}<K_i/2)$. It is a function of $(p_g,p_r,p_i,\sigma)$ and the regional assignment, not a dial. Same-region suppliers inherit the regional hazard and move together closely. Suppliers in different regions share only the global shock. In the calibrated instance the implied correlation is 0.87 for the two Chinese suppliers, 0.90 for the two East Asian suppliers and 0.36 between a Chinese and a Korean supplier (Figure~\ref{fig:corr}).
+
+\subsection{Assumptions}
+
+The analysis rests on five assumptions. (A1) Single product, single echelon: one critical input, one manufacturer. (A2) Hierarchical shocks: disruptions arrive at three nested levels---global, regional, supplier-specific---as independent renewal processes, so pairwise outage correlations are an output of the environment, not a dial. (A3) Linear recourse: the recourse is linear in decisions and shocks and supplier 
