@@ -1,0 +1,12 @@
+tar=0$; if $B$ is worse on both dimensions, no $\lambda^\star$ exists.
+\end{proposition}
+
+For the two-Chinese and four-source archetypes, $\lambda^\star=3.15/(3.15+7.85)=0.29$: a manager who would pay USD 0.29 to remove USD 1.00 of tail loss should diversify to four sources. For the two-Chinese and China-plus-Korea pair, $\lambda^\star=0.44$. Between four sources and full diversification no threshold exists, because full diversification is dearer and has a higher tail.
+
+\begin{remark}[Managerial reading of Proposition~\ref{prop:lam}]\label{rem:lam}
+Proposition~\ref{prop:lam} converts the mean--CVaR frontier into a single number: the indifference risk aversion $\lambda^\star$. If the board's risk aversion exceeds $\lambda^\star$, the diversified portfolio is preferred. In the calibrated instance, the first step has $\lambda^\star=0.29$; the second has $0.44$; the third does not exist.
+\end{remark}
+
+\section{Data, empirical layer and calibration}\label{sec:data}
+
+\subsection{Import conce
