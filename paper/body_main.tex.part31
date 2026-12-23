@@ -1,0 +1,15 @@
+rm should pay for a cross-region source: diversify if the premium is below $\Delta^\star$, hold inventory if above. The premium rises with the regional hazard and the shortage cost, and falls with the buffer cost and the global hazard.
+\end{remark}
+
+\input{tables/tab_breakeven.tex}
+
+\subsection{The break-even risk aversion}
+
+The next result turns the mean--CVaR frontier into a single threshold.
+
+\begin{proposition}[Indifference risk aversion]\label{prop:lam}
+Let portfolio $A$ have expected cost $E_A$ and tail loss $\mathrm{CVaR}_A$, and portfolio $B$ have $E_B>E_A$ and $\mathrm{CVaR}_B<\mathrm{CVaR}_A$. Under the objective $(1-\lambda)E+\lambda\,\mathrm{CVaR}$, portfolio $B$ is preferred to $A$ if and only if
+\begin{equation}
+\lambda\;\ge\;\lambda^\star(A,B)=\frac{\Delta E}{\Delta E+\Delta\mathrm{CVaR}},\label{eq:lamstar}
+\end{equation}
+where $\Delta E=E_B-E_A$ and $\Delta\mathrm{CVaR}=\mathrm{CVaR}_A-\mathrm{CVaR}_B$. If $B$ is cheaper in expectation and lower in the tail, $\lambda^\s
