@@ -1,0 +1,7 @@
+an ex-ante portfolio rule. This paper generates correlation, optimises portfolio and buffers together, evaluates out of sample on the tail, and gives closed forms for the comparative statics.
+
+\section{Model}\label{sec:model}
+
+\subsection{Primitives and the disruption process}
+
+A focal manufacturer procures one critical input over a horizon of $T$ weeks. A set $\mathcal{I}=\{1,\dots,N\}$ of potential suppliers is partitioned into regions $\mathcal{R}$; supplier $i$ belongs to region $r(i)$. Each supplier has a contracted unit price $c_i$ for the first volume block, a weekly capacity $K_i$, a nominal lead time $\ell_i$, a fixed qualification cost $f_i$, a discount break quantity $Q^b_i$ and a discount factor $\delta_i$ that applies to volume above $Q^b_i$. Demand in week $t$ is $D_t$, a stationary log-normal AR(1) process with mean $\mu$ and coefficient of variation $\sigma_D$. Table~\ref{tab:calib} gives the baseline parameter values. Three independent renewal processes generate disrup
