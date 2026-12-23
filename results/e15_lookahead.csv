@@ -1,0 +1,16 @@
+arc,n,rule,n_paths,mean_cost,cvar95,mean_fill
+CN1,1,myopic,3000,37.89,65.32,0.986
+CN1,1,lookahead,3000,36.35,67.33,0.98
+CN1,1,clairvoyant,3000,31.04,55.18,0.999
+CN1+CN2,2,myopic,3000,37.48,58.84,0.99
+CN1+CN2,2,lookahead,3000,35.94,61.61,0.984
+CN1+CN2,2,clairvoyant,3000,30.99,50.1,1.0
+CN1+KR,2,myopic,3000,38.29,57.66,0.99
+CN1+KR,2,lookahead,3000,37.27,62.38,0.98
+CN1+KR,2,clairvoyant,3000,31.96,50.87,0.999
+CN1+KR+TW+US,4,myopic,3000,40.62,50.82,0.996
+CN1+KR+TW+US,4,lookahead,3000,38.88,56.63,0.987
+CN1+KR+TW+US,4,clairvoyant,3000,34.39,46.81,1.0
+ALL,6,myopic,3000,51.64,54.72,0.999
+ALL,6,lookahead,3000,46.1,62.32,0.987
+ALL,6,clairvoyant,3000,39.34,42.49,1.0

@@ -1,0 +1,20 @@
+item,value,pass_test
+HHI,0.137,
+ESC,1.862,
+s_Gamma_s,0.5371,
+marginal_new_source_Southeast Asia,0.5739,0.0
+marginal_new_source_East Asia,0.5386,0.0
+marginal_new_source_Europe,0.4011,1.0
+marginal_new_source_Middle East & West Asia,0.3899,1.0
+marginal_new_source_North America,0.3878,1.0
+marginal_new_source_Latin America,0.3756,1.0
+marginal_new_source_Other,0.3621,1.0
+marginal_new_source_Africa,0.3607,1.0
+marginal_new_source_South Asia,0.3602,1.0
+marginal_new_source_Oceania,0.3602,1.0
+region_share_Southeast Asia,0.4193,
+region_share_East Asia,0.3502,
+region_share_Europe,0.0806,
+new_source_Europe_shift10pp_from_largest,1.967,
+HHI_after_reallocation,0.1033,
+largest_source_share,0.2684,
