@@ -1,0 +1,12 @@
+to within 0.06m USD. Figure~\ref{fig:theory} plots the two implications: the value of the second source peaks at $v=1/2$ and collapses as $u$ rises, and the cross-region premium peaks at moderate regional hazard.
+
+\input{tables/tab_theory.tex}
+\begin{figure}[htbp]\centering\includegraphics[width=0.55\textwidth]{../figures/fig7_theory.pdf}
+\caption{Left: value of the second source, equation~\eqref{eq:deltan} with $n=2$, by supplier failure probability and global-shock probability; the dashed line marks the peak at $v=1/2$. Right: cross-region premium at $u=0.05$, equation~\eqref{eq:premium}, by regional hazard $w$ and idiosyncratic failure probability $v$. The figure shows that diversification pays most at moderate reliability and low common-cause risk.}\label{fig:theory}\end{figure}
+
+\subsection{Archetypes: more suppliers, less resilience}
+
+Table~\ref{tab:arch} reports sixteen constrained archetypes and the unconstrained mean-optimal draw.
+
+\input{tables/tab_archetypes.tex}
+\begin{figu
