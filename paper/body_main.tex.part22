@@ -1,0 +1,13 @@
+or $v>(n-1)/n$, and maximised at $v^\star=(n-1)/n$. It is decreasing in $u$ and increasing in $b$ and $D$.
+\end{corollary}
+
+A second source is worth most when suppliers fail about half the time. It is worth little when they almost never fail, because there is little to protect against, and little when they fail often. The value falls as common-cause risk rises, so a firm that diversifies after a pandemic diversifies when diversification works least well.
+
+\begin{remark}[Managerial reading of Proposition~\ref{prop:super}]\label{rem:super}
+Proposition~\ref{prop:super} says that the value of a new source is not monotone in supplier reliability: it peaks near 50\% failure probability and falls as common-cause risk rises. Managers should diversify before a crisis, not after one.
+\end{remark}
+
+\subsection{Crossing a correlation boundary}
+
+\begin{proposition}[Cross-region premium]\label{prop:cross}
+Let there be two regions, a global hazard $u$, a common regional hazard $w$ for each region, an
