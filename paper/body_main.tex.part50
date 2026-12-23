@@ -1,0 +1,8 @@
+remium is below $\Delta^\star$ or the board's $\lambda$ exceeds $\lambda^\star$.
+\end{enumerate}
+
+\subsection{Worked example: US integrated-circuit imports}
+
+We apply the rule to the 2023 US import portfolio for HS\,8542 from Section~\ref{sec:data}. The shares give HHI $=0.137$ and $\mathbf{s}^{\top}\Gamma\mathbf{s}=0.537$, so ESC $=1.86$. On the conventional count the United States has 7.3 effective suppliers; on the correlation-adjusted count, fewer than two independent sources.
+
+The regional shares are Southeast Asia 41.9\%, East Asia 35.0\%, Europe 8.1\%, Middle East and West Asia 5.9\%, North America 5.5\% and Latin America 3.1\%. Step 4 gives $\mathbf{s}^{\top}\mathbf{r}=0.574$ for a small new source in Southeast Asia and $0.539$ for one in East Asia. Both exceed $0.537$, so neither would improve ESC at the margin. A new source in Europe gives $\mathbf{s}^{\top}\mathbf{r}=0.401$, which is below $0.537$, so it would improve ESC. The test is simple but it is not obvious from HHI: t
