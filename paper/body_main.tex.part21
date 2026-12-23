@@ -1,0 +1,17 @@
+hort and given in \suppsection{S1}{app:proofs}. Each proposition is stated with its intuition first, so that the managerial reading is clear before the formal statement.
+
+\subsection{The value of the $n$-th source}
+
+\begin{proposition}[Super-event benchmark]\label{prop:super}
+Suppose demand $D$ is deterministic, capacity is ample, sources are exchangeable with equal shares, and with probability $u$ a global event disables every source, while conditional on no global event each source fails independently with probability $v$. Unmet demand costs $b$ per unit. Then the expected shortage cost of an $n$-source portfolio is
+\begin{equation}
+\mathrm{SC}(n)=bD\big[u+(1-u)v^{n}\big],\label{eq:sn}
+\end{equation}
+and the value of adding the $n$-th source is
+\begin{equation}
+\Delta(n)=\mathrm{SC}(n-1)-\mathrm{SC}(n)=bD\,(1-u)\,v^{n-1}(1-v).\label{eq:deltan}
+\end{equation}
+\end{proposition}
+
+\begin{corollary}[Hump shape]\label{cor:hump}
+$\Delta(n)$ is increasing in $v$ for $v<(n-1)/n$, decreasing f
