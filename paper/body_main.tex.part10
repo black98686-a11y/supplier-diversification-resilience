@@ -1,0 +1,11 @@
+022} and analyse whether policy should promote diversification or reshoring \citep{grossman2023}. Policy work measures import concentration with HHI \citep{oecd2023semiconductors,oecd2025review,jrc2025}. Firm-level evidence is mixed, as the introduction notes. Together they show that exposure is a property of the network and its geography, not of a supplier count.
+
+\begin{table}[htbp]\centering\small
+\caption{Positioning relative to the closest strands. \checkmark{} = addressed; \textendash{} = not addressed; partial = partly addressed. The table shows that no existing strand combines generated correlation, joint portfolio and buffer optimisation, out-of-sample tail evaluation and closed-form thresholds.}\label{tab:gap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & Correlation & Correlation & Portfolio & Inventory & Out-of-sample & Closed-form \\
+ & modelled & endogenous & optimised & emergency & tail evaluation & threshold \\
+\midrule
+Unreliable-supplier newsvendor 
