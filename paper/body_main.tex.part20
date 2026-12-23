@@ -1,0 +1,7 @@
+ulation noise only; the evaluation seed (987654321) differs from the optimisation seed.
+
+Two protocol choices protect the results. Every policy in Section~\ref{sec:results} is evaluated on an \emph{independent} sample of 3{,}000 simulated years drawn with a different seed, under the stationary rule implied by $(\alpha,\mathbf{x},B,R)$. That rule is myopic: it does not look ahead to shocks. We report the gap between the optimiser's objective and the simulated cost (about 24\%) rather than hide it. \suppsection{S2}{sec:oprules} repeats the comparison under rolling-horizon and perfect-information rules. When we compare levers (flexibility, emergency price, buffer), we hold the random-number seed fixed so that the difference comes from the lever. Every table and figure is generated from \texttt{results/*.csv} by \texttt{src/tables.py} and \texttt{src/figures.py}.
+
+\section{Analytical results}\label{sec:theory}
+
+This section states the thresholds used in the computational work; proofs are s
