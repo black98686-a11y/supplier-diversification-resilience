@@ -1,0 +1,7 @@
+ntration and correlation-adjusted exposure}
+
+The empirical layer uses two public sources \citep{comtrade2024,worldbank2023}. UN Comtrade provides annual bilateral import values at the 6-digit HS level for eleven reporting economies with complete bilateral records, two strategic inputs (HS\,8542, integrated circuits; HS\,8507, electric accumulators) and two years (2022--2023). The World Bank provides the Logistics Performance Index and its timeliness sub-index. All raw responses are cached in the replication package, and every number below can be reproduced from \texttt{src/data\_fetch.py} and \texttt{scripts/empirical\_esc.py}.
+
+\input{tables/tab_concentration.tex}
+\begin{figure}[htbp]\centering\includegraphics[width=0.55\textwidth]{../figures/fig1_concentration.pdf}
+\caption{Import concentration for integrated circuits, 2023. Dark bars show HHI; light bars show the share of the largest single source. Parentheses give the effective number of supplying countries, $N_{\text{eff}}=1/\text
