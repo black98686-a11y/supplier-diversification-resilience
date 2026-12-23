@@ -6,7 +6,7 @@ The author declares no competing interests.
 
 ## Funding
 
-TODO: state funding source and grant number, or write "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors."
+This research received no external funding. It was self funded by the author.
 
 ## Ethics approval
 
@@ -14,8 +14,16 @@ Not applicable. This research did not involve human or animal subjects.
 
 ## Author contributions
 
-TODO: confirm and update author contributions in a CRediT format. The current draft credits all conceptualization, methodology, software, formal analysis, investigation, data curation, writing, and visualization to the author.
+Md Ibtashamur Rahman: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization.
 
 ## Acknowledgements
 
-TODO: acknowledge any individuals, institutions, or data providers that helped with this work (for example, UN Comtrade and the World Bank for the empirical trade and country data used in calibration).
+The author thanks the maintainers of the public data sources used in this work.
+
+## Data availability
+
+The UN Comtrade inputs, simulation code and derived results are available in the GitHub repository https://github.com/black98686-a11y/supplier-diversification-resilience, which holds the scripts and result tables that reproduce every number in the paper.
+
+## Generative AI declaration
+
+Large language model tools were used for language editing and code assistance. The author reviewed and takes responsibility for all content, analysis and conclusions.
