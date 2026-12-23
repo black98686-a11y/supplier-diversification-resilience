@@ -1,0 +1,7 @@
+n HHI and ESC is $-0.89$; the association is strong but not an identity, and the exceptions matter for resilience.
+
+These calculations are illustrative. They use a regional correlation structure rather than estimated outage correlations, and treat import shares as portfolio shares. They show that HHI and ESC are different statistics on the same data, and that the difference can reorder countries.
+
+\subsection{Calibrating the model}
+
+\suppappendix{A}{app:calib} gives the full calibration. Prices run from USD 10.00 to 13.90 per unit and lead times from two to six weeks; Chinese sources are cheapest and slowest, consistent with Logistics Performance Index timeliness in \supptable{S9}{tab:wb}. Capacities let the largest source cover mean demand (150k against 100k units per week) but not a surge. Hazard rates start from the event library in \suppappendix{B}{app:scenarios} and are set above raw counts, at $p_g=0.004$ and $p_r=0.010$ per week, to stress common-cause risk. Global events last 8
