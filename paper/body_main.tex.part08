@@ -1,0 +1,5 @@
+general supply risks, learning and auditing; \citet{meena2011,meena2013} study the number of suppliers under quantity discounts; \citet{snyder2016} reviews the field. In these models suppliers fail independently. Correlation appears through the regional and global scenarios of \citet{sawik2014,sawik2022}, the graphical models of \citet{azad2019}, the codependent dual-sourcing option of \citet{yang2012}, and the correlated yields of \citet{correlatedyield2021}. What is missing is a threshold that says when crossing a correlation boundary beats holding inventory.
+
+\subsection{Resilience measurement and robust optimisation}
+
+Resilience means the ability to absorb, adapt and recover \citep{sheffi2005,chopra2004,craighead2007,hosseini2019,ivanov2020viable}; it is separate from robustness and long-run viability \citep{ivanov2022viable,dolgui2020ripple}. \citet{simchi-levi2014} popularised time-to-recover and time-to-survive; \citet{klibi2013} generate scenarios with duration and recovery; re
