@@ -1,0 +1,10 @@
+ixed while common-cause risk rises leaves HHI at 0.58; CVaR$_{95}$ rises by 159\% and ESC falls from 1.72 to 1.35 (\suppsection{S4}{sec:robust}).
+
+\begin{remark}[Managerial reading of Proposition~\ref{prop:esc}]\label{rem:esc}
+Proposition~\ref{prop:esc} says that HHI is the best-case measure of resilience. In any real supply base, suppliers share regions and technologies, so ESC is lower than $1/\text{HHI}$. A manager who reports only HHI overstates resilience. The marginal rule in part (v) is the operational test: a candidate adds independence if its correlation-weighted exposure is below the incumbent's.
+\end{remark}
+
+\subsection{Inventory versus cross-region sourcing}
+
+\begin{proposition}[Inventory versus cross-region sourcing]\label{prop:breakeven}
+Let demand be $D$ units per week over a horizon of $T$ weeks. Over the horizon, a global event occurs with probability $u$; conditional on no global event, a regional event that disables the incumbent supplier occurs with probability $w$
