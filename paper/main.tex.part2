@@ -1,0 +1,21 @@
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+\usepackage[numbers,square,sort&compress]{natbib}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+
+% Main-text pointers to material in the separate supplement.
+\newcommand{\suppsection}[2]{Supplementary Section #1}
+\newcommand{\supptable}[2]{Supplementary Table #1}
+\newcommand{\suppfigure}[2]{Supplementary Figure #1}
+\newcommand{\suppappendix}[2]{Supplementary Appendix #1}
