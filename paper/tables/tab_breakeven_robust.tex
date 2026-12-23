@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering\small
+\caption{Robustness of the inventory--diversification threshold. The lead-time ratio is $\ell/\E[L]$, where $\ell$ is the replenishment lead time and $\E[L]=8$ weeks is the mean regional interruption. Demand variability is the coefficient of variation $c_D$ of log-normal weekly demand. $q^{\star}$ and $W(p)$ are analytic values; the simulated columns use 100{,}000 episodes on the same calibrated parameters as Table~2 of the main paper. The break-even premium rises with the lead-time ratio and falls slightly with demand variability, but remains positive in every cell, so the qualitative conclusion of Proposition~4 of the main paper is unchanged.}\label{tab:breakeven_robust}
+\begin{tabular}{rrrrrrr}\toprule
+Lead-time & Demand & $q^{\star}$ & $W(p)$ & Simulated $W(p)$ & $\Delta^{\star}$ & Simulated $\Delta^{\star}$ \\
+ratio $\ell/\E[L]$ & CV $c_D$ & (weeks) & (USD m) & (USD m) & (USD/unit) & (USD/unit) \\
+\midrule
+0.0 & 0.00 & 6.53 & 3.77 & 3.82 & 1.45 & 1.47 \\
+0.0 & 0.25 & 6.53 & 3.77 & 3.76 & 1.45 & 1.44 \\
+0.0 & 0.50 & 6.53 & 3.77 & 3.63 & 1.45 & 1.39 \\
+0.5 & 0.00 & 10.53 & 6.66 & 6.70 & 2.56 & 2.58 \\
+0.5 & 0.25 & 10.53 & 6.66 & 6.62 & 2.56 & 2.54 \\
+0.5 & 0.50 & 10.53 & 6.66 & 6.42 & 2.56 & 2.47 \\
+1.0 & 0.00 & 14.53 & 9.54 & 9.60 & 3.67 & 3.69 \\
+1.0 & 0.25 & 14.53 & 9.54 & 9.48 & 3.67 & 3.64 \\
+1.0 & 0.50 & 14.53 & 9.54 & 9.18 & 3.67 & 3.53 \\
+\bottomrule\end{tabular}\end{table}

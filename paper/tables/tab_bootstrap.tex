@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering\small
+\caption{Bootstrap 95\% intervals for the archetype costs of Table 8 of the main paper. Each interval is the 2.5--97.5 percentile of 5{,}000 bootstrap resamples (seed 20261223) of the common 3{,}000-year evaluation sample; it measures simulation noise only. Costs in USD m.}\label{tab:bootstrap}
+\begin{tabular}{lrrrrr}\toprule
+Portfolio & $n$ & $E[\text{cost}]$ & 95\% CI & CVaR$_{95}$ & 95\% CI \\
+ & & (USD m) & (USD m) & (USD m) & (USD m) \\\midrule
+CN1 & 1 & 37.76 & 37.49--38.03 & 64.79 & 62.98--66.49 \\
+CN2 & 1 & 51.13 & 50.69--51.59 & 84.61 & 82.95--86.28 \\
+KR & 1 & 65.19 & 64.75--65.64 & 96.45 & 94.88--98.00 \\
+TW & 1 & 61.73 & 61.28--62.20 & 94.12 & 92.54--95.73 \\
+DE & 1 & 79.22 & 78.80--79.63 & 106.77 & 105.34--108.17 \\
+US & 1 & 83.85 & 83.45--84.27 & 110.93 & 109.59--112.30 \\
+CN1+CN2 & 2 & 37.44 & 37.24--37.65 & 58.32 & 56.70--59.83 \\
+CN1+KR & 2 & 38.29 & 38.11--38.48 & 57.25 & 55.65--58.81 \\
+CN1+TW & 2 & 38.28 & 38.11--38.47 & 56.46 & 54.92--57.96 \\
+CN1+DE & 2 & 38.99 & 38.79--39.19 & 59.29 & 57.59--60.92 \\
+CN1+US & 2 & 38.85 & 38.63--39.06 & 60.93 & 59.21--62.56 \\
+KR+TW & 2 & 42.32 & 41.99--42.66 & 74.82 & 72.86--76.81 \\
+CN1+KR+TW & 3 & 38.98 & 38.85--39.12 & 51.88 & 50.66--53.16 \\
+CN1+KR+US & 3 & 39.36 & 39.21--39.51 & 54.82 & 53.35--56.29 \\
+CN1+KR+TW+US & 4 & 40.59 & 40.49--40.69 & 50.45 & 49.40--51.55 \\
+ALL & 6 & 51.64 & 51.57--51.71 & 54.79 & 54.45--55.15 \\
+FREE & 2 & 37.31 & 37.09--37.53 & 59.86 & 58.23--61.44 \\
+\bottomrule
+\end{tabular}\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering\small
+\caption{Out-of-sample performance of sourcing archetypes (3{,}000 simulated years). Costs in USD m over the 26-week horizon; ESC is the effective source count; FREE is the unconstrained mean-optimal draw at the baseline seed, not a constrained archetype. The table shows that the four-source archetype has the lowest tail among constrained portfolios while full diversification raises expected cost.}\label{tab:arch}
+\begin{tabular}{lrrrrrrrr}\toprule
+Portfolio & $n$ & HHI & ESC & Buffer & $E[\text{cost}]$ & CVaR$_{95}$ & Fill & Stockout \\
+ & & & & (k) & (USD m) & (USD m) & (\%) & prob.(\%) \\\midrule
+CN1 & 1 & 1.000 & 1.00 & 323 & 37.76 & 64.73 & 98.62 & 21.5 \\
+CN2 & 1 & 1.000 & 1.00 & 598 & 51.13 & 84.55 & 89.65 & 99.5 \\
+KR & 1 & 1.000 & 1.00 & 613 & 65.19 & 96.40 & 83.07 & 100.0 \\
+TW & 1 & 1.000 & 1.00 & 608 & 61.73 & 94.07 & 85.16 & 100.0 \\
+DE & 1 & 1.000 & 1.00 & 628 & 79.22 & 106.72 & 75.74 & 100.0 \\
+US & 1 & 1.000 & 1.00 & 633 & 83.85 & 110.89 & 72.89 & 100.0 \\
+CN1+CN2 & 2 & 0.601 & 1.06 & 317 & 37.44 & 58.27 & 99.09 & 18.9 \\
+CN1+KR & 2 & 0.667 & 1.35 & 266 & 38.29 & 57.20 & 99.08 & 19.5 \\
+CN1+TW & 2 & 0.664 & 1.38 & 279 & 38.28 & 56.42 & 99.13 & 19.2 \\
+CN1+DE & 2 & 0.729 & 1.30 & 321 & 38.99 & 59.23 & 99.07 & 17.2 \\
+CN1+US & 2 & 0.774 & 1.26 & 311 & 38.85 & 60.87 & 98.95 & 19.1 \\
+KR+TW & 2 & 0.501 & 1.11 & 577 & 42.32 & 74.76 & 98.06 & 24.8 \\
+CN1+KR+TW & 3 & 0.425 & 1.69 & 217 & 38.98 & 51.84 & 99.38 & 18.9 \\
+CN1+KR+US & 3 & 0.497 & 1.70 & 262 & 39.36 & 54.77 & 99.25 & 17.6 \\
+CN1+KR+TW+US & 4 & 0.315 & 2.00 & 202 & 40.59 & 50.42 & 99.59 & 15.0 \\
+ALL & 6 & 0.195 & 2.30 & 0 & 51.64 & 54.78 & 99.94 & 6.4 \\
+FREE & 2 & 0.855 & 1.02 & 320 & 37.31 & 59.81 & 98.95 & 20.6 \\
+\bottomrule
+\end{tabular}\end{table}
