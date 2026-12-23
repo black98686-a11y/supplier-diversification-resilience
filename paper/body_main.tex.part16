@@ -1,0 +1,12 @@
+
+\Phi=\sum_i\Big[f_i\alpha_i+T\big(c_ix_i^1+c_i(1-\delta_i)x_i^2\big)\Big]+(\bar c+c^B)B+c_RR,
+\end{equation}
+where $\bar c$ is the mean purchase price (the buffer must be bought, not merely held), $c^B$ is its carrying charge over the horizon, and $c_R$ is the reservation charge per unit of $R$.
+
+For scenario $s$ and week $t$, the recourse is $(y_{st},e_{st},z_{st},u_{st},I_{st})$: draws on contract, in-season top-ups, emergency purchases, unmet demand and ending inventory. Flow balance and the technical constraints are
+\begin{align}
+I_{st} &= I_{s,t-1}+\sum_i\big[\text{arrivals of }(y+e)\big]_{st i}+\textstyle\sum_i\mathbb{1}_{t<\ell_i}x_i + z_{st}+u_{st}-D_{st}, \label{eq:bal}\\
+y_{sti}+e_{sti}&\le A_{sti}, \qquad y_{sti}\le x_i, \qquad e_{sti}\le \phi\, x_i, \label{eq:flex}\\
+z_{st}&\le \min\{R,\,A^{e}_{st}\}, \qquad u_{st}\le D_{st}, \qquad I_{st}\ge0. \label{eq:em}
+\end{align}
+Constraint \eqref{eq:flex} is the flexibility clause: a supplier delivers at most a fraction $\phi$ abov
