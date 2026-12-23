@@ -1,1 +1,258 @@
-PASTE_BODY_SUPP_HERE
+\input{proofs}
+
+\section{Operating rules: myopic, rolling-horizon and clairvoyant}\label{sec:oprules}
+
+A natural objection to the results above is that they rely on a myopic operating rule: the stationary weekly policy implied by $(\alpha,\mathbf{x},B,R)$ does not anticipate future shocks. The optimiser's own recourse does see the full scenario path, so the simulated cost exceeds the optimiser's objective by about 24\%. This section separates the portfolio decision from the operating rule. We hold the first-stage contract fixed---the support, committed volumes, buffer and emergency reserve of an archetype---and compare three weekly decision rules on the same 3{,}000-year evaluation sample:
+
+\begin{enumerate}
+\item \emph{Myopic}: the stationary rule used in Section 6 of the main paper, which draws the committed volume, tops up whenever capacity allows, and buys emergency capacity only when a shortfall appears.
+\item \emph{Lookahead}: a receding-horizon linear program. Every week, the remaining-horizon operational plan (committed draws, spot top-ups, emergency purchases, lost sales and inventory) is re-solved from the observed state---on-hand inventory, pipeline of outstanding orders and current capacity---using expected future demand, capacity and lead times from the training sample (lead time at its 90th percentile). Only the current-week decision is applied. The rule is non-anticipative.
+\item \emph{Clairvoyant}: a deterministic linear program over the full 26-week path with realised demand, capacity, lead times and emergency capacity. It knows the future and is a benchmark, not a feasible policy.
+\end{enumerate}
+
+All three rules share the same first-stage cost, so the comparison measures the value of operational foresight, not a change in the portfolio. Table~\ref{tab:lookahead} reports the result.
+
+\input{tables/tab_lookahead.tex}
+
+Three findings follow. First, the portfolio ranking does not depend on the operating rule. Under all three rules the four-source portfolio has the lowest tail among the single-, dual- and four-source portfolios, and full diversification has the highest expected cost. The differences between the four-source portfolio and the concentrated ones are large: under lookahead, CVaR$_{95}$ is USD 56.63m for four sources against USD 61.61m for the two-Chinese portfolio and USD 67.33m for single sourcing; under the clairvoyant benchmark the values are USD 46.81m, USD 50.10m and USD 55.18m. The conclusions of Section 6 of the main paper are therefore not an artefact of myopia.
+
+Second, operational foresight lowers expected cost without eliminating the value of portfolio design. The rolling-horizon rule reduces expected cost by 2.7--4.3\% relative to the myopic rule for the concentrated and four-source portfolios (and by 10.7\% for the six-source portfolio), because it avoids buying spot top-ups when inventory is already adequate. Over the same range its tail is 3--11\% higher than the myopic rule's, because the myopic rule's blanket top-ups act as costly but effective insurance. The clairvoyant benchmark cuts expected cost by 15--24\% and CVaR$_{95}$ by 8--22\%, which bounds the value of perfect operational information given the contract. The gap between the myopic simulation and the optimiser's objective is thus mostly operational inefficiency, not a portfolio effect.
+
+Third, the perfect-information benchmark reveals a qualification of the headline result. Under clairvoyance the six-source portfolio attains the lowest tail (USD 42.49m against USD 46.81m for four sources), because the firm can use the extra capacity only when it is needed, but its expected cost is 14.4\% higher (USD 39.34m against USD 34.39m). Full diversification is therefore not intrinsically bad for the tail; it is bad when the firm must pay for the extra relationships in every state of the world. That is the sense in which the interior optimum in Section 6 of the main paper is a property of a pre-committed portfolio, and it sharpens rather than weakens the managerial rule: pay for independent capacity that will be used, not for capacity that is merely available.
+
+\subsection{Recovery profiles}
+
+Figure~\ref{fig:rec} shows average service ratios in the weeks after a shock for five portfolios, aligned at the first week in which an engaged supplier is impaired and averaged over 1,200 simulated years (498 to 1,404 episodes per portfolio). Two features fit the theory. Single sourcing has both a lower average service level and a thicker lower tail. The four-source portfolio is not visibly better than the two-source portfolio in normal weeks---which is why diversification is hard to justify on average performance---and visibly better in the weeks after a shock. A resilience investment judged on mean fill rate will always look like a poor purchase. It has to be judged on the conditional tail, which is what CVaR$_{95}$ and the recovery metrics in Table 8 of the main paper do.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{../figures/fig6_recovery.pdf}
+\caption{Mean service ratio by portfolio, aligned at the first week in which an engaged supplier is impaired and averaged over all such episodes in 1,200 simulated years. The portfolios are close before the shock and separate as inventory is exhausted. The figure shows that the four-source portfolio is visibly better only after a shock.}\label{fig:rec}\end{figure}
+
+\section{A fast surrogate for the sourcing recommendation}\label{sec:surrogate}
+
+Solving the two-stage stochastic program takes seconds to minutes depending on the scenario count. This section therefore builds a fast approximate recommender that predicts the best sourcing archetype from instance features without solving the optimisation. Two approaches are compared: a gradient-boosted tree classifier trained to predict the optimal archetype label, and a pair of gradient-boosted tree regressors that predict expected cost and CVaR$_{95}$ of each candidate archetype directly. At recommendation time the regressor evaluates all seventeen candidates and picks the one with the lowest predicted expected cost. The regressor is the reported tool; the classifier serves as a baseline.
+
+\subsection{Design}
+
+The instance features are: a one-hot encoding of which of the six suppliers are available (six bits), the China capacity share, a hazard multiplier, a common-cause scale that multiplies all three hazard rates, a spot-premium multiplier and a demand scale relative to baseline. The classifier takes these eleven features and outputs one of sixteen named archetypes plus the unconstrained mean-optimal draw (FREE). The regressor takes the same eleven features plus a one-hot encoding of the candidate archetype (28 features in total) and predicts expected cost and CVaR$_{95}$ for the instance--archetype cell. It evaluates all seventeen candidates, including FREE, and recommends the cheapest predicted cell.
+
+We generate 480 instances by drawing the available supplier subset and the five scalar parameters uniformly over the ranges in Table~\ref{tab:ml_ranges}. Each instance is labelled by solving the seventeen candidates at $S=10$ scenarios and recording the full cost matrix (6{,}801 finite cells out of 8{,}160). The FREE class is the labelled optimum for 300 of the 480 instances (62.5\%); CN1 accounts for 133, CN1+CN2 for 39 and ALL for 8. The corpus is therefore dominated by two classes, which matters when reading the classifier's accuracy.
+
+Both models use gradient-boosted trees (\texttt{HistGradientBoosting}) with 31 leaves, learning rate 0.05 and a minimum of 15 samples per leaf; the classifier uses 300 iterations and the regressor 500. The settings are fixed before the run; no hyperparameter search is performed. The labelling takes about 2.1 seconds per instance on one core at $S=10$ (17 solves each), 1{,}012 seconds in total. Once trained, the regressor returns a recommendation in microseconds. All numbers are regenerated from \texttt{scripts/ml\_cv.py} and stored in \texttt{results/e\_ml\_cv.npy}.
+
+\subsection{Cross-validated accuracy and regret}
+
+We evaluate both surrogates by six-fold cross-validation over six independent seeds (36 folds in total, 80 test instances per fold). In each fold the models train on 400 instances and test on the remaining 80. We report the share of test instances on which the classifier matches the labelled optimum, the share with zero regret, the regret (the difference between the cost of the surrogate's recommended archetype and the solver's optimum at the same $S=10$), and the mean regret as a percentage of the optimum. Table~\ref{tab:ml_results} reports the result.
+
+\begin{table}[tp]\centering\small
+\caption{Gradient-boosted-tree surrogate under six-fold cross-validation over six seeds (36 folds, 80 test instances per fold). Regret is the difference between the surrogate's recommended archetype and the solver's optimum, both solved at $S=10$, in expected cost and tail cost (CVaR$_{95}$, USD m). Intervals are 95\% intervals across the 36 fold-level means; the 90th percentile is of the fold-level mean regret. Ties: 250 of the 480 labelled instances (52.1\%) have more than one near-optimal archetype within $10^{-4}$ USD. The table shows that the regressor has low regret while the classifier's exact-match rate overstates its reliability.}\label{tab:ml_results}
+\begin{tabular}{lrr}
+\toprule
+Metric & Classifier & Regressor \\
+\midrule
+Labelled instances & 480 & 480 \\
+Cross-validation design & 6 seeds $\times$ 6 folds & 6 seeds $\times$ 6 folds \\
+Features & 11 (instance) & 28 (instance + archetype) \\
+Target & class label & expected cost, CVaR$_{95}$ \\
+Scenario count per solve & 10 & 10 \\
+Label match with the optimum (\%) & 68.75 [57.5, 75.0] & 0.00 \\
+Mean regret, expected cost (USD m) & 0.67 [0.01, 1.43] & 0.07 [0.03, 0.10] \\
+90th percentile of fold mean regret (USD m) & 0.00 & 0.00 \\
+Maximum regret, expected cost (USD m) & 33.61 & 3.20 \\
+Mean regret, tail cost CVaR$_{95}$ (USD m) & 1.42 & 0.07 \\
+Maximum tail regret (USD m) & 49.96 & 17.31 \\
+Mean regret as share of optimum (\%) & 1.54 & 0.24 \\
+Tied instances (\%) & 52.1 & 52.1 \\
+Training time (seconds) & 1.3 & 4.5 \\
+Prediction time per instance & microseconds & microseconds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The honest check is the regret. The classifier matches the labelled optimum on 68.75\% of instances on average (95\% interval $[57.5\%, 75.0\%]$), but its mean regret in expected cost is USD 0.67m (95\% CI $[0.01m, 1.43m]$) with a maximum of USD 33.61m, and its mean tail regret is USD 1.42m with a maximum of USD 49.96m. The regressor rarely returns exactly the labelled optimum cell, so its exact label-match rate is zero, but its regret is near zero: mean USD 0.07m in expected cost (95\% CI $[0.03m, 0.10m]$), a maximum of USD 3.20m, and mean tail regret USD 0.07m with a maximum of USD 17.31m. Its mean regret is 0.24\% of the optimum, against 1.54\% for the classifier. The regressor does better on regret because it does not force a single-class choice: it evaluates all seventeen candidates and can select FREE when FREE is truly cheapest.
+
+The 90th percentile of fold-level mean regret is zero for both models: in most folds the surrogate is near-perfect, and the mean is driven by a small number of folds with large errors. The instance-level ties---250 of 480 instances (52.1\%) have more than one archetype within $10^{-4}$ USD of the optimum, with a mean of 6.3 near-optimal archetypes among tied instances (3.8 across all instances)---are real flatness in the cost surface, but they do not make regret identically zero. The reported numbers are the cross-validated ones; the surrogate is a fast recommender fit to this model and this instance family, not a replacement for the solver.
+
+\subsection{What the surrogate can and cannot do}
+
+The surrogate is a fitted approximation, not a generalisation. It is trained on the same model used throughout the paper, the same supplier set, the same shock generator and the same cost structure. It inherits every assumption the model makes, including the hierarchical shock process, the linear recourse and the fixed supplier attributes. It predicts the archetype the model would choose, not the archetype a firm should choose; the two can differ for reasons the model does not capture. The near-zero regret on this test set is encouraging for this instance family and training set, not a guarantee for all instances. Used as a screen that gates the solver rather than replaces it, the surrogate is fit for purpose.
+
+\section{Additional robustness checks}\label{sec:robust}
+
+\begin{remark}[Inventory versus diversification: intuition]\label{rem:duration}
+Inventory and diversification insure different events. A buffer of $B$ units covers at most $B/D$ weeks of demand in \emph{any} interruption, whichever source fails. A second source in another region removes the loss from a regional event of any duration, but not from a global event that disables every source. A firm that expects short interruptions gets more protection per dollar from inventory; a firm that expects long regional interruptions gets more from crossing a regional boundary. In the calibrated instance the optimiser buys a 3.2-week buffer and two correlated sources under the mean objective, and it buys cross-regional capacity when emergency supply becomes expensive or unavailable.
+\end{remark}
+
+\subsection{Correlation and diversification cost}
+
+Figure~\ref{fig:map} varies the common-cause hazard and the fixed cost of supplier qualification, each relative to its baseline value, and re-optimises under a mildly risk-averse objective ($\lambda=0.2$). Two patterns are visible, and one caveat matters.
+
+Common-cause hazard moves the portfolio. With no common-cause risk the optimum is two sources, with an effective source count of 1.86 and CVaR$_{95}$ of USD 40.64m. At $0.8$ times the baseline hazard it is four sources (ESC 1.30, CVaR$_{95}$ USD 42.35m). At $1.2$ times it is five or six (ESC 1.44--1.45, CVaR$_{95}$ USD 50.6--51.1m). Higher hazard means more expected disruption, so the optimiser adds sources and buffer. The tail still rises, because no portfolio can insure against a global shock that disables every source.
+
+Qualification cost is second-order, but not negligible. Multiplying fixed costs by up to eight leaves the chosen support unchanged at 0, 0.4 and 0.8 times the baseline hazard. At 1.2 times the hazard the three highest multiples (2, 4 and 8) choose five sources rather than six and raise CVaR$_{95}$ by at most 1.1\%. The hazard axis is first-order; the fixed-cost axis is second-order. Qualification cost does bind at high hazard and high fixed cost: the firm then trades a source for cost. Fixed costs here are USD 4--8k over the horizon, so this is a statement about small charges, not about a full supplier-development programme (the main paper).
+
+The response is not a clean monotone ladder. At $0.4$ times the baseline hazard the optimiser chooses single sourcing, whose realised tail (USD 45.66m) is worse than that of the two-source portfolio it chooses at zero correlation (USD 40.64m). This is the sample-average noise of Section 6 of the main paper reappearing in a comparative static. It is one more reason to evaluate portfolio rules out of sample, and not to over-read a single cell of a heat map.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{../figures/fig4_map.pdf}
+\caption{Optimal number of suppliers (left) and realised CVaR$_{95}$ (right) as the common-cause hazard and the fixed qualification cost vary ($\lambda=0.2$). Lines are fixed-cost multiples from $0.5\times$ to $8\times$. They coincide except at $1.2\times$ hazard, where the three highest multiples ($2\times$, $4\times$ and $8\times$) choose five sources instead of six. The figure shows that common-cause hazard dominates qualification cost over the range tested.}\label{fig:map}\end{figure}
+
+\subsection{Ambiguity aversion as a route to diversification}
+
+\begin{remark}[Ambiguity aversion: a numerical regularity, not a theorem]\label{rem:dro}
+One might hope that the optimal support is nondecreasing in the ambiguity radius $\epsilon$. We have no general proof, and the two-source algebra does not give one. The $\epsilon$-contamination objective puts weight $\epsilon$ on the worst scenario, while engaging another supplier raises the first-stage cost that all scenarios share, so ambiguity can in principle penalise diversification. In the calibrated instance the opposite happens (Table~\ref{tab:dro}): support rises from two to four sources as $\epsilon$ goes from 0 to 0.1 and never falls after that, because the concentrated portfolio is the one with the expensive worst case. We report this as a numerical regularity of the calibrated instance, not as a theorem.
+\end{remark}
+
+
+Table~\ref{tab:dro} and Figure~\ref{fig:dro} report the $\epsilon$-contamination model. The result is more favourable to robustification than a tax interpretation would suggest. At $\epsilon=0$ the optimal portfolio is the two Chinese suppliers. At $\epsilon=0.05$ it becomes three sources; at $\epsilon=0.1$, four. The share of contracted volume inside mainland China falls from 100\% to 92.6\% at $\epsilon=0.05$ and 76.1\% at $\epsilon=0.1$. The robust portfolios are not more expensive in expectation. The $\epsilon=0.1$ policy has an out-of-sample expected cost of USD 37.10m, marginally below the sample-average solution's USD 37.31m, and a CVaR$_{95}$ of USD 48.54m, 18.8\% lower. This is sample-average approximation's own tail blindness. With 40 scenarios a 26-week global shock appears rarely or not at all, so the SAA solution is tuned to a world where the tail is thin, and it loses out of sample even on its own criterion. Robustification is a correction here, not a tax.
+
+\input{tables/tab_dro.tex}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{../figures/fig5_dro.pdf}
+\caption{Left: composition of the optimal portfolio by region as the ambiguity radius rises. Right: expected cost and CVaR$_{95}$ of the resulting policies, evaluated out of sample. The figure shows that a small ambiguity radius adds sources without raising expected cost.}\label{fig:dro}\end{figure}
+
+Past $\epsilon=0.1$ the composition stabilises at four sources and only the cost of robustness rises. At $\epsilon=1$ (pure minimax over the scenario set) expected cost is USD 41.73m, 11.8\% above the SAA solution, for another 9.4\% of tail. Support never falls as ambiguity rises. That is the numerical regularity recorded in Remark~\ref{rem:dro}, not a general theorem, and we do not use it outside this calibrated instance.
+
+\subsection{Operational levers as substitutes for diversification}
+
+Table~\ref{tab:levers} varies one operating parameter at a time, holding the environment and the random-number seed fixed, so differences come from the lever. Three findings are relevant.
+
+\input{tables/tab_levers.tex}
+
+\emph{Cheap emergency capacity substitutes for diversification.} At an emergency price multiplier of 1.5 the optimal portfolio is a single Chinese supplier (expected cost USD 37.20m, CVaR USD 62.80m); at 5.0 it is four sources. Remove the emergency option entirely ($R$ capped at zero) and the optimum moves to four sources as well. An emergency source that is reliably available turns capacity risk into price risk, and price risk is cheaper to carry. This is the substitution Tomlin (2006) identifies between inventory and sourcing, extended to a third instrument.
+
+\emph{Flexibility clauses are expensive insurance.} Raising the flexibility fraction $\phi$ from 0 to 0.5 raises expected cost by 29\% (USD 33.25m to 42.89m) for eight-tenths of a percentage point of fill rate. The firm pays the spot premium on more volume in every scenario, not only in disrupted ones. Flexibility is therefore not a blanket substitute for a second source.
+
+\emph{Lead-time dispersion barely moves the portfolio or the tail.} Across a factor of eight in dispersion (0.2 to 1.6 times baseline) support stays at two sources and CVaR$_{95}$ moves by 2.6\% (USD 58.42m to 59.93m), even though expected cost falls 4.2\% at the low end as delays become more predictable. The buffer absorbs delay shocks more cheaply than a second contract. This is the logic of Remark~\ref{rem:duration}: inventory and lead-time risk are in the same currency (time), while diversification and correlation are in another.
+
+\subsection{What a concentration index can and cannot do}
+
+Table~\ref{tab:metric} and Figure~\ref{fig:esc} hold the portfolio fixed at 70\% CN1 and 30\% KR and vary only the correlation structure. Weights do not change, so HHI stays at 0.58 by construction. As the hazard multiple rises, the estimated correlation between the Chinese and Korean sources goes from essentially zero to 0.38, ESC falls from 1.72 to 1.35, and out-of-sample CVaR$_{95}$ rises from USD 43.40m to USD 112.47m, a factor of 2.59. HHI reports nothing. A monitoring system based on HHI would have been silent through a 159\% increase in tail risk.
+
+\input{tables/tab_metric.tex}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{../figures/fig8_esc.pdf}
+\caption{A fixed portfolio under rising common-cause risk. HHI is invariant by construction; ESC and realised tail risk are not. The figure shows that ESC moves with the tail when HHI cannot.}\label{fig:esc}\end{figure}
+
+Two caveats bound the claim. Across the five dual-sourcing archetypes that pair CN1 with one alternative, both indices rank in the right direction: Spearman $+0.70$ for HHI and $-0.70$ for ESC against CVaR$_{95}$. The sample is small and we do not lean on it. Adding the sixth pair (KR+TW), the only pair without a Chinese source, weakens the correlations to $-0.03$ and $-0.66$. Neither index predicts the \emph{level} of tail risk across portfolios with different capacities and prices. Pooled over the 66 configurations in our sweeps, neither correlates with CVaR$_{95}$ at more than 0.1 in absolute Spearman terms (HHI $+0.001$, ESC $-0.05$). Single sourcing from the German supplier (HHI 1.00) has CVaR USD 106.72m; single sourcing from the Chinese supplier (HHI 1.00) has USD 64.73m. A concentration index summarises the supply base. It does not replace the loss model.
+
+\subsection{Sample size, the value of the stochastic solution, and tail blindness}
+
+Table~\ref{tab:stab} reports the effect of optimisation sample size. At 15 scenarios the optimiser picks a two-source portfolio with a near-degenerate split (HHI 0.94) and realised CVaR USD 65.18m. At 25 scenarios it picks a \emph{single} source with realised CVaR USD 67.39m. At 50 and 100 it converges to the two-Chinese portfolio with realised CVaR about USD 59.8m. Choice is unstable at small samples even when realised cost is not: the optimiser's objective varies by less than 5\% across these runs, while its realised tail varies by 12.7\%. That is the practical case for the ambiguity layer in Section 3 of the main paper, and for evaluating policies out of sample.
+
+\input{tables/tab_stability.tex}
+
+The last row reports the value of the stochastic solution. A firm that plans against a single expected scenario---mean demand, mean capacity, no shocks, the standard deterministic model---chooses single sourcing and, in the real world, incurs USD 38.61m of expected cost and USD 73.19m of tail cost. The stochastic solution improves expected cost by 3.3\% (USD 1.28m) and tail cost by 18.3\% (USD 13.4m). Risk-aware planning is worth more in the tail than in the mean.
+
+\subsection{Seed robustness of the headline choices}
+
+The comparative statics use one optimisation sample. Table~\ref{tab:seeds} repeats the two headline decisions under five seeds at $S=40$ and two of them at $S=200$, holding the environment and the independent evaluation sample fixed. At $S=40$ the support is not identified. The expected-cost objective returns two Chinese sources twice, four sources twice and a single source once. The mildly risk-averse objective returns four sources twice, five sources twice and a single source once. Realised CVaR$_{95}$ ranges from USD 43.18m to USD 71.38m.
+
+At $S=200$ the choices stabilise. Both seeds return a concentrated portfolio at $\lambda=0$ (ESC 1.11 and 1.02) and four sources in China and East Asia at $\lambda=0.2$ (ESC 1.49 and 1.42). The seed that failed at $S=40$ is the clearest case: its $\lambda=0.2$ policy at $S=40$ is a single Chinese source, but at $S=200$ it is the four-source portfolio. The instability is a small-sample artefact of sample average approximation, not a property of the economics.
+
+The episode is still informative. The exact support at 40 scenarios is a draw, not an estimate. That is why the quantitative argument rests on the exact archetypes in Table 8 of the main paper, whose composition and weights are fixed by construction, and why every policy is evaluated out of sample. The ranking survives every draw. Across all fourteen policies in Table~\ref{tab:seeds}, every diversified policy has a lower CVaR$_{95}$ than every concentrated one (worst diversified USD 52.00m against best concentrated USD 55.20m), and ESC separates the groups without overlap: concentrated policies have ESC at most 1.11, diversified ones at least 1.22.
+
+\input{tables/tab_seeds.tex}
+
+\subsection{Bootstrap intervals for the archetype costs}
+
+Table~\ref{tab:bootstrap} reports the bootstrap intervals behind the cost differences in Table 8 of the main paper. Every interval is a percentile interval over 5{,}000 resamples of the common 3{,}000-year evaluation sample (seed 20261223) and measures simulation noise only. The four-source portfolio's expected cost and CVaR intervals do not overlap with those of the two-source portfolio or of full diversification, but its CVaR interval overlaps with that of the three-source portfolio CN1+KR+TW.
+
+\input{tables/tab_bootstrap.tex}
+
+\subsection{Demand variability and lead time in the break-even test}
+
+Table~\ref{tab:breakeven_robust} tests how the threshold of Proposition~4 moves with demand variability and with the ratio of replenishment lead time to expected interruption duration. We extend the exposure window to $L+\ell$, where $\ell$ is the replenishment lead time, and simulate log-normal weekly demand with coefficient of variation $c_D$. At $c_D=0$ the simulation reproduces the formula within Monte-Carlo error. Positive demand variability lowers the simulated buffer value slightly and lowers the break-even premium a little, because a fixed buffer in weeks is sometimes too large for a low-demand interruption. A longer lead time raises the premium by more, because the buffer must cover both the lead time and the interruption. The premium stays positive in every cell. The qualitative ranking in Proposition~4 is unchanged across all nine cells.
+
+\input{tables/tab_breakeven_robust.tex}
+
+\appendix
+
+\section{Calibration}\label{app:calib}
+
+Table~\ref{tab:wb} reports the World Bank indicators used for the lead-time mapping.
+
+\input{tables/tab_wb.tex}
+
+Prices span USD 10.00--13.90 per unit and preserve the observed ordering of supplier costs (China $<$ Korea $\approx$ Taiwan $<$ Germany $<$ United States), with a spread of roughly 40\% between the cheapest and dearest sources. They are calibrated values rather than estimated unit values, because the Comtrade extract records import values but not quantities. Lead times are mapped from the LPI timeliness sub-index, with $\ell=6$ weeks at an LPI of 3.3 and $\ell=2$ weeks at an LPI of 4.3. This reproduces the observed difference between Chinese and US sourcing in the electronics sector. Capacities give the Chinese incumbents 210k units a week, more than twice mean demand, and the four non-Chinese sources 150k, enough to cover mean demand but not a demand surge. The largest single source (CN1, 150k) covers mean demand but not a surge; the others do not cover mean demand on their own. These values make diversification feasible but not free; they are not estimated from trade shares. Fixed qualification costs are USD 4--8k over the horizon, small relative to the value of the tail they protect, and are best read as the administrative cost of a qualified source rather than as a full supplier-development budget. Demand volatility is set to CV 0.25 and AR(1) 0.35, values typical of monthly semiconductor import series; we do not estimate them from the import data used here. The shortage penalty of USD 60 per unit represents the lost contribution of a USD 200--300 downstream product that cannot be completed, and is swept from USD 5 to 400 in Section 6 of the main paper.
+
+\section{Documented disruption scenarios}\label{app:scenarios}
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Event library used to calibrate hazard rates and severities. Durations and severities are coded approximations of documented events, not official statistics. The table shows the events used to set baseline hazards and to stress-test the common-cause channel.}\label{tab:scen}
+\begin{tabular}{llrrl}
+\toprule
+Event & Type & Duration (wk) & Severity & Scope \\
+\midrule
+T\={o}hoku earthquake and tsunami, 2011 & Natural & 12 & 0.90 & Regional (Japan) \\
+Thailand floods, 2011 & Natural & 26 & 0.80 & Regional (SE Asia) \\
+COVID-19 shutdowns, 2020--22 & Pandemic & 60 & 0.60 & Global \\
+Suez Canal blockage, 2021 & Logistics & 6 & 0.40 & Global (freight) \\
+Texas winter storm, 2021 & Natural & 4 & 0.70 & Regional (US) \\
+Semiconductor shortage, 2020--22 & Capacity & 104 & 0.50 & Global \\
+Red Sea shipping disruption, 2023--24 & Geopolitical & 26 & 0.30 & Global (freight) \\
+Gallium/germanium export controls, 2023 & Policy & 52 & 0.90 & Regional (China) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The raw counts in Table~\ref{tab:scen} are small. Two global events and six regional events over roughly fifteen years, across four regions, correspond to $2/(15\times52)\approx0.0026$ global events per week and $6/(15\times52\times4)\approx0.0019$ regional events per week per region. Baseline hazards are higher ($p_g=0.004$, $p_r=0.010$, with a supplier-specific hazard of 0.006) for two reasons. The library records only large, publicly documented events, so it is a lower bound on disruption frequency. And the study stresses the correlation channel, which is the object of interest. A reader who prefers the raw historical rates should read the hazard sweep in the main paper at about $0.2\times$ baseline hazard. Severities in Table~\ref{tab:scen} bracket the values used in the model (0.70 global, 0.85 regional, uniform 0.30--1.00 idiosyncratic). The model draws global durations from 8--26 weeks and regional durations from 4--12 weeks. The longer episodes in the table (COVID-19 at 60 weeks, the semiconductor shortage at 104) are truncated because the planning horizon is 26 weeks.
+
+\section{Model dimensions and solver}\label{app:solver}
+
+The baseline instance with $S=50$, $T=26$ and $N=6$ has $2N=12$ binary variables, 19{,}578 variables in total and 28{,}724 constraints. Of the constraints, 7{,}800 are capacity rows, 7{,}800 are commitment rows and 7{,}800 are flexibility rows. It is solved with HiGHS through \texttt{scipy.optimize.milp} to a relative gap of $10^{-4}$ in 3--40 seconds on two cores. Restricted-support runs fix $\alpha_i$ and impose $x_i^1\ge Q^b_i$ for engaged suppliers, which makes archetype comparisons exact rather than artefacts of tie-breaking. The $\epsilon=1$ (minimax) instances are the slowest, at 2--3 minutes, because the epigraph variable $\max_s$ couples all scenarios. The rolling-horizon and clairvoyant operational problems are linear programs with fixed support; a 26-week problem has at most 390 variables and solves in milliseconds.
+
+\section{Surrogate training data ranges}\label{app:ml}
+
+Table~\ref{tab:ml_ranges} lists the ranges used to generate the training instances.
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Gradient-boosted tree surrogate training data ranges. Each instance draws the number of available suppliers (one to six), the available subset, and five scalar parameters uniformly over the ranges below. The common-cause scale multiplies the global, regional and idiosyncratic hazards together. ``China import share'' is the capacity share of the available Chinese sources (CN1 and CN2) in the available set. The table shows the feature ranges used to generate the 480 training instances.}\label{tab:ml_ranges}
+\begin{tabular}{llc}
+\toprule
+Parameter & Description & Range \\
+\midrule
+Number of available suppliers & subset of $\{$CN1, CN2, KR, TW, DE, US$\}$ & 1--6 \\
+Available subset & random draw of $k$ suppliers & all $\binom{6}{k}$ combinations \\
+China capacity share & $(\text{cap}(CN1)+\text{cap}(CN2))/\text{total available capacity}$ & 0--1 \\
+Hazard multiplier & scales $p_g,p_r,p_i$ together & 0.55--1.55 \\
+Common-cause scale & multiplies all hazards & 0.2--1.5 \\
+Spot premium & multiplier on the spot (emergency) unit cost & 1.0--1.8 \\
+Demand scale & $\mu/100{,}000$ relative to baseline & 0.5--1.5 \\
+Capacity scale & multiplier on each supplier's $K_i$ & 0.5--1.5 \\
+Scenario count per solve & $S$ used inside the MILP & 10 \\
+MILP time limit per solve & wall-clock limit & 20 s \\
+Total labelled instances & instances generated and solved & 480 \\
+Training / held-out split per fold & in cross-validation & 400 / 80 \\
+Labelling time per instance & wall-clock at $S=10$, 17 solves & $\sim$2.1 s \\
+Regressor features / target & instance (11) + archetype one-hot (17) & 28 / 3 trees \\
+Classifier features / target & instance only & 11 / class label \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Robustness and reproduction}\label{app:rep}
+
+Every table and figure that reports model output is generated by the accompanying code from cached inputs; no model result is typed by hand. The scenario library in Table~\ref{tab:scen} is a documented input to the calibration, not an output. The pipeline is: \texttt{src/data\_fetch.py} (UN Comtrade and World Bank, with on-disk caching), \texttt{src/disruption.py} (scenario generation), \texttt{src/model.py} (MILP), \texttt{src/evaluate.py} (out-of-sample simulation), \texttt{src/experiments.py} (all sweeps, resumable), \texttt{src/tables.py} and \texttt{src/figures.py} (outputs), plus \texttt{scripts/empirical\_esc.py} (import ESC), \texttt{scripts/esc\_decision.py} (worked ESC example), \texttt{scripts/break\_even.py} (Proposition 4 check), \texttt{scripts/break\_even\_robust.py} (break-even robustness), \texttt{scripts/lookahead\_eval.py} (operating-rule comparison) and \texttt{scripts/ml\_cv.py} (surrogate cross-validation). \texttt{make all} reproduces the simulation results in about 35 minutes on two cores. The study-level evidence table behind Section 2 of the main paper is distributed as \texttt{literature/matrix.csv}, together with the search protocol and the gap synthesis in \texttt{literature/README.md}. Robustness checks reported in the main paper are: sample-size stability (Table~\ref{tab:stab}), the optimiser--simulator gap and its operating-rule decomposition (operating-rule section), seed robustness at two optimisation sample sizes (Table~\ref{tab:seeds}), the joint sensitivity of the portfolio to common-cause hazard and fixed costs over a sixteen-fold range (Figure~\ref{fig:map}), the closed-form checks (Tables 6 and 2 of the main paper), the break-even robustness check (Table~\ref{tab:breakeven_robust}), the import-level correlation sensitivity (Section 5 of the main paper), the worked ESC example (Section 7 of the main paper) and the cross-validated surrogate (Table~\ref{tab:ml_results}).
+
+\section{Glossary}\label{app:glossary}
+
+Table~\ref{tab:glossary} defines the field-specific terms used in the main paper.
+
+\begin{table}[h]\centering\small
+\caption{Glossary of field-specific terms used in the main paper.}\label{tab:glossary}
+\begin{tabular}{p{0.24\textwidth}p{0.70\textwidth}}
+\toprule
+Term & Definition \\
+\midrule
+Archetype & A restricted portfolio with a fixed supplier support and minimum volume commitments; used for exact comparisons that do not depend on solver tie-breaking. \\
+Break-even premium $\Delta^\star$ & The unit price premium of a second source in another region at which cross-region sourcing and the optimal inventory buffer cost the same. \\
+Conditional value-at-risk (CVaR$_{95}$) & The mean cost in the worst 5\% of simulated years; a coherent tail-risk measure. \\
+Correlation-adjusted exposure & The quantity $\mathbf{s}^{\top}\Gamma\mathbf{s}$: volume shares weighted by outage correlation. \\
+Effective source count (ESC) & The inverse of correlation-adjusted exposure, $1/(\mathbf{s}^{\top}\Gamma\mathbf{s})$. It equals $1/$HHI when outages are independent and tends to 1 under perfect correlation. \\
+$\epsilon$-contamination & An ambiguity set that mixes the empirical scenario distribution with an arbitrary distribution of weight $\epsilon$. \\
+Flexibility clause & A contract term that lets the firm buy up to a fraction $\phi$ above the committed weekly volume at a spot premium. \\
+Herfindahl--Hirschman index (HHI) & The sum of squared volume shares, $\sum_i s_i^2$; the conventional concentration measure. \\
+Indifference risk aversion $\lambda^\star$ & The risk-aversion weight at which two portfolios have equal mean--CVaR objective value. \\
+Outage correlation & The correlation between the events that two suppliers' available capacity falls below half of nominal capacity. \\
+Regional shock boundary & A geographic grouping within which suppliers share a regional disruption hazard. \\
+Resilience & The ability to absorb a disruption and recover service; measured here by expected cost, CVaR, fill rate, stockout probability, time-to-survive and time-to-recover. \\
+\bottomrule
+\end{tabular}
+\end{table}
