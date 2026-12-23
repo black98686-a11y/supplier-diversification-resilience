@@ -1,0 +1,5 @@
+odel is still needed before signing a contract.
+
+\section{Managerial implications}\label{sec:discussion}
+
+The results justify concentration in some cases, and the conditions can be stated ex ante with numbers. Concentration is defensible when four conditions hold: the dominant source sits in a low-hazard region (the calibrated Chinese pair has an implied correlation of 0.87, which is high but the region itself has a low regional-hazard rate of 0.010 per week); alternatives carry large price or fixed-cost premia (the European and US sources cost 34\% and 39\% more per unit and carry fixed costs of USD 7k and 8k); the firm can hold inventory covering the plausible disruption duration (a 3.2-week buffer here, worth USD 3.77m in option value); and the product's margin makes a stockout cheap relative to a second relationship. The last condition disciplines the analysis: set the shortage penalty below the unit price ($b=5$ against about USD 10) and the optimal policy is not to source at all.
