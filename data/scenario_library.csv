@@ -1,0 +1,9 @@
+event,start_year,type,duration_weeks_approx,severity_approx,scope,notes
+Tohoku earthquake and tsunami,2011,natural,12,0.90,Japan,"Auto and electronics plants in Tohoku and Kanto offline; power and transport disruption"
+Thailand floods,2011,natural,26,0.80,Thailand/SE Asia,"Industrial estates flooded; hard-disk and automotive component shortage"
+COVID-19 shutdowns,2020,pandemic,60,0.60,Global,"Plant closures, labour absenteeism, demand shock; multiple waves"
+Suez Canal blockage,2021,logistics,6,0.40,Global freight,"Ever Given grounding; container and freight-rate spike"
+Texas winter storm,2021,natural,4,0.70,United States,"Petrochemical and semiconductor fab shutdowns"
+Semiconductor shortage,2020,capacity,104,0.50,Global,"Fab capacity shortfall, allocation, lead times of 26+ weeks"
+Red Sea shipping disruption,2023,geopolitical,26,0.30,Global freight,"Diversion around Cape of Good Hope; +10-14 days transit"
+Gallium and germanium export controls,2023,policy,52,0.90,China,"Licensing regime on critical semiconductor materials"
