@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite as below if you use this work."
+title: "Diversification Is Not Always Resilience: Correlated Disruption, Effective Source Count, and the Economics of Supplier Portfolios"
+authors:
+  - family-names: Rahman
+    given-names: Mushfiqur
+    orcid: "TODO: https://orcid.org/0000-0000-0000-0000"
+corresponding-author:
+  family-names: Rahman
+  given-names: Mushfiqur
+  orcid: "TODO: https://orcid.org/0000-0000-0000-0000"
+repository-code: "TODO: https://github.com/TODO/supplier-diversification-paper"
+abstract: "A two-stage mixed-integer stochastic program for supplier portfolio selection under correlated disruption. Proves that the marginal value of an additional source is hump-shaped in reliability and falls with common-cause shock probability. Proposes the effective source count (ESC) as a resilience measure that nests HHI. Calibrated results: a four-source portfolio raising expected cost by 8.4% cuts CVaR95 by 13.5%; full diversification raises cost by 38% and worsens the tail. A gradient-boosted surrogate recommends archetypes in microseconds with mean regret of 0.07m USD under 36-fold cross-validation."
+license: MIT
+license: CC-BY-4.0
+year: 2026
+type: software
+keywords:
+  - supply chain risk
+  - supplier diversification
+  - correlated disruption
+  - stochastic optimization
+  - conditional value-at-risk
+  - effective source count
