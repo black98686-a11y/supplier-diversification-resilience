@@ -1,0 +1,9 @@
+oncentration is the right answer, Section~\ref{sec:limits} states the limits, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related literature}\label{sec:lit}
+
+The evidence base is a curated table of 214 studies (\texttt{literature/matrix.csv}), assembled from publisher records to cover six streams. It is an evidence map, not a PRISMA census.
+
+\subsection{Unreliable suppliers and correlated disruption}
+
+The supply-risk literature studies how a buyer should treat suppliers that differ in cost and reliability. \citet{anupindi1993} compares single and multiple sourcing with random yields. \citet{parlar1991} adds random availability to lot sizing. \citet{dada2007} and \citet{babich2007} let an unreliable supplier deliver a random fraction of the order; \citet{tomlin2006} shows that inventory and a second supplier are substitutes; \citet{tomlin2005} and \citet{wang2010} extend the analysis to mix flexibility and random capacity; \citet{federgruen2009} and \citet{silbermayr2016} add 
