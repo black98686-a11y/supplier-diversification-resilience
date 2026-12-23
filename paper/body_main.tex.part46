@@ -1,0 +1,9 @@
+on the optimiser finding the better four-source configuration. Between four sources and full diversification no $\lambda^\star$ exists.
+
+\subsection{The price of failure}
+
+The shortage penalty sets the scale of every resilience statement. In the baseline ($b=60$), the optimiser holds a 3.2-week buffer and buys two correlated sources. At $b=20$ the portfolio is retained with a lower buffer; at $b=150$ and $b=400$ the portfolio does not change, although CVaR$_{95}$ rises to USD 88.25m and USD 167.75m. At $b=5$, below the unit price of about USD 10, the optimal policy is to source nothing and bear the shortage: expected cost falls to USD 13.01m. That is economically consistent and managerially absurd. Resilience statements are statements about the relative price of failure.
+
+\subsection{Additional robustness checks}
+
+The supplement adds several checks. Common-cause hazard is first-order; qualification cost is second-order over a sixteen-fold sweep. Ambiguity aversion adds sources without 
