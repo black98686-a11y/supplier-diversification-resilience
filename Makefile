@@ -2,7 +2,7 @@ PY ?= python3
 S_OPT ?= 40
 TECTONIC ?= ./bin/tectonic
 
-.PHONY: all install data experiments empirical decision breakeven breakeven_robust lookahead tables figures pdf full_paper supplement arxiv submission ml clean
+.PHONY: all install data experiments empirical decision breakeven breakeven_robust lookahead tables figures pdf full_paper supplement arxiv submission ml clean assemble
 
 all: data experiments empirical decision breakeven breakeven_robust lookahead tables figures pdf supplement arxiv submission
 
@@ -41,21 +41,24 @@ tables:
 figures:
 	$(PY) -m src.figures
 
-supplement:
+assemble:
+	$(PY) scripts/reassemble_parts.py
+
+supplement: assemble
 	cd paper && $(TECTONIC) -X compile supplement.tex
 
-pdf:
+pdf: assemble
 	@# TECTONIC ?= ./bin/tectonic (drop the binary in bin/ or install XeLaTeX)
 	cd paper && $(TECTONIC) -X compile main.tex
 
-full_paper:
+full_paper: assemble
 	cd paper && $(TECTONIC) -X compile full_paper.tex
 
 submission:
 	cd submission && ../$(TECTONIC) -X compile cover_letter.tex && ../$(TECTONIC) -X compile title_page.tex
 
 # Archive for arXiv/journal: .tex and tables only (no figures)
-arxiv:
+arxiv: assemble
 	cd paper && tar czf ../paper/main_arxiv.tar.gz main.tex body_main.tex proofs.tex body_supp.tex refs.tex full_paper.tex supplement.tex tables/*.tex
 
 clean:
