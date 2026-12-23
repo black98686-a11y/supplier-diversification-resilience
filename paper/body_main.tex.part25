@@ -1,0 +1,14 @@
+ed regardless of $N$;
+\item[(iii)] for equicorrelated outages with common correlation $\rho$, $\text{ESC}=1/[\rho+(1-\rho)\text{HHI}]$, which is decreasing in $\rho$ for fixed HHI;
+\item[(iv)] for a block-equicorrelated structure with $\rho_{ij}=\rho_s$ inside a region and $\rho_{ij}=\rho_c$ across regions,
+\begin{equation}
+\mathbf{s}^{\top}\Gamma\mathbf{s}=\rho_c+(\rho_s-\rho_c)\sum_r S_r^{2}+(1-\rho_s)\,\text{HHI},
+\end{equation}
+where $S_r=\sum_{i\in r}s_i$ is the volume share of region $r$;
+\item[(v)] the marginal effect of adding a new source with small share $\varepsilon$ and correlation vector $\mathbf{r}$ to the incumbent suppliers is
+\begin{equation}
+\left.\frac{\partial\,\text{ESC}}{\partial\varepsilon}\right|_{0}=\frac{2\,(\mathbf{s}^{\top}\Gamma\mathbf{s}-\mathbf{s}^{\top}\mathbf{r})}{(\mathbf{s}^{\top}\Gamma\mathbf{s})^{2}},
+\end{equation}
+which is positive if and only if $\mathbf{s}^{\top}\mathbf{r}<\mathbf{s}^{\top}\Gamma\mathbf{s}$.
+\end{enumerate}
+The bounds $1\le \tex
