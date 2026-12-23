@@ -1,1 +1,5 @@
-PLACEHOLDER
+urce's cost with the break-even premium and the firm's own risk aversion. Where the numbers do not settle it, we say so: the four-source portfolio's CVaR interval overlaps that of the three-source CN1+KR+TW portfolio, so that step is not statistically sharp.
+
+\subsection{Approach and findings}
+
+A manufacturer buys one critical input over $T$ weeks. Before seeing any shock, the firm picks suppliers, contracts weekly volume, sets an inventory buffer and reserves emergency capacity. During the horizon it draws on contracted volume, tops up at a spot premium when the flexibility clause allows, calls on the emergency source, serves demand from stock and absorbs any shortfall. The formulation is a two-stage mixed-integer stochastic program with two binaries per supplier, solved to optimality. Three choices in the design shape the results. Shocks come from independent global, regional and supplier-specific renewal processes, so pairwise outage correlations are an output of the environment, no
