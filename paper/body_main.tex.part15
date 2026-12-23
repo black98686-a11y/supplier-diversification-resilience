@@ -1,0 +1,6 @@
+attributes are fixed over the horizon. (A4) Independent evaluation sample: every policy is evaluated on 3{,}000 simulated years with a seed distinct from the optimisation sample, and policies are ranked on simulated cost, never on the objective. (A5) Fixed operating rule: the stationary weekly policy is myopic; Section~\ref{sec:oprules} repeats the comparisons under rolling-horizon and perfect-information rules.
+
+\subsection{Decision problem}
+
+The firm chooses $(\alpha,\mathbf{x},B,R)$ in the first stage. The vector $\alpha$ with entries $\alpha_i\in\{0,1\}$ is an engagement indicator, $\mathbf{x}=(x_i)$ is contracted weekly volume, $B$ is the inventory buffer and $R$ is reserved emergency capacity. Contracted volume is priced with an incremental discount: $x_i=x_i^1+x_i^2$ with $0\le x_i^1\le Q^b_i$, $x_i^2\le(K_i-Q^b_i)\beta_i$, and $x_i^1\ge Q^b_i\beta_i$ for a binary $\beta_i\le\alpha_i$, giving cost $c_ix_i^1+c_i(1-\delta_i)x_i^2$ per week. The first-stage cost is
+\begin{equation}
