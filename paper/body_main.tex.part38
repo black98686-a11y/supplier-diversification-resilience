@@ -1,0 +1,12 @@
+--26 weeks and regional events 4--12 weeks, with capacity losses of 70--85\%.
+
+\input{tables/tab_calibration.tex}
+
+The implied correlation structure (Figure~\ref{fig:corr}, left) is the model's key primitive. The two Chinese suppliers have an outage correlation of 0.87; the two East-Asian suppliers 0.90; a Chinese and a Korean supplier 0.36. No parameter was set to obtain these values. They follow from the regional assignment and the three hazard rates.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.55\textwidth]{../figures/fig2_correlation.pdf}
+\caption{Left: implied outage correlation of the six sources. Right: effective source count as suppliers are added, under two orderings. The figure shows that adding suppliers inside an already-exposed region buys little independence.}\label{fig:corr}\end{figure}
+
+\section{Computational results}\label{sec:results}
+
+Every result in this section comes from the out-of-sample simulator described in Section~\ref{sec:model}: 3{,}000 independ
