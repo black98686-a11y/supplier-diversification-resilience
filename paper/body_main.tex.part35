@@ -1,0 +1,9 @@
+eral import shares. Partner countries are grouped into nine regions (East Asia, Southeast Asia, South Asia, Europe, North America, Latin America, Middle East and West Asia, Africa, Oceania). We set the within-region correlation to 0.87 and the cross-region correlation to 0.36, the values the calibrated shock process generates for the two Chinese suppliers and for a Chinese--Korean pair. The result is an import-level effective source count,
+\[
+\text{ESC}=\frac{1}{\rho_c+(\rho_s-\rho_c)\sum_r S_r^{2}+(1-\rho_s)\text{HHI}},
+\]
+which uses only publicly reported shares.
+
+\input{tables/tab_import_esc.tex}
+\begin{figure}[htbp]\centering\includegraphics[width=0.55\textwidth]{../figures/fig9_import_esc.pdf}
+\caption{Effective number of supplying countries $1/\text{HHI}$ and correlation-adjusted effective source count (ESC) for integrated circuits, 2023, using the calibrated regional correlation structure ($\rho_{\text{same}}=0.87$, $\rho_{\text{cross}}=0.36$). The gap between the two bars measu
