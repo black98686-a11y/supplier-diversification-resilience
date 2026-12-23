@@ -1,0 +1,14 @@
+e the contracted volume, and charges the spot premium $c_i\pi^{\text{spot}}$ on that top-up. Constraint \eqref{eq:em} caps emergency purchases at the reserved option and at the emergency source's realised capacity. That capacity falls during global shocks, because in a systemic shortage all firms call the same spot market. The per-scenario recourse cost is
+\begin{equation}
+C_s=\sum_{t}\Big[\sum_i c_i\pi^{\text{spot}}e_{sti}+c_e z_{st}+h I_{st}+b u_{st}\Big],
+\end{equation}
+where $b$ is the lost margin per unit, $h$ the weekly holding cost and $c_e$ the emergency unit price.
+
+\subsection{Objective and solution protocol}
+
+The decision maker minimises
+\begin{equation}
+\min_{\alpha,\mathbf{x},B,R}\;\; (1-\lambda)\,\Psi+\lambda\,\mathrm{CVaR}_{\gamma}\big[\Phi+C_s\big],\qquad
+\Psi=(1-\epsilon)\E_{\hat P}\big[\Phi+C_s\big]+\epsilon\max_s\big(\Phi+C_s\big),\label{eq:obj}
+\end{equation}
+where $\hat P$ is the empirical distribution over $S$ scenarios. The admissible set is the $\epsilon$-contam
