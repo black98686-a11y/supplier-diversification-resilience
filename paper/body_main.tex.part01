@@ -1,3 +1,5 @@
 \section{Introduction}\label{sec:intro}
 
 Avoiding dependence on a single supplier is close to a settled prescription. Textbooks teach it, and the analytical literature has supported it for decades. The T\={o}hoku earthquake, the pandemic, the Suez blockage and the semiconductor shortage all pointed the same way: concentration was the weakness, a second source was the fix \citep{ivanov2020predicting}. Policy documents compute a Herfindahl--Hirschman index (HHI) for import concentration and flag high values \citep{oecd2023semiconductors,iea2026}.
+
+The prescription leaves out a condition that decides its value: a second supplier helps only if it does not fail with the first. Suppliers that share a country, a port or a technology platform tend to go down together, so a portfolio built from them buys less protection per dollar than a simple count implies. The empirical record is not uniform: concentration helped apparel buyers through COVID-19 \citep{polyviou2023}, helped while a disruption
