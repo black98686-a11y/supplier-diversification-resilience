@@ -1,0 +1,16 @@
+llipses collect the base purchase costs, which are common to both);
+\item[(iii)] dual sourcing is preferred if and only if
+\begin{equation}
+\Delta DT+F<W(p)-W(u).\label{eq:breakeven}
+\end{equation}
+Equivalently, the break-even unit price premium is
+\begin{equation}
+\Delta^\star=\frac{W(p)-W(u)-F}{DT},\label{eq:deltastar}
+\end{equation}
+and the break-even fixed cost is $F^\star=W(p)-W(u)-\Delta DT$.
+\end{enumerate}
+\end{proposition}
+
+The value of a cross-region source is the difference between the buffer's option value under both hazards and under the global hazard alone. It is zero when $w=0$ or $u=1$, rises with $w$ and $b$, and falls with $k$ and $u$. If $br\le k$, no buffer is held. If $L$ is deterministic, the buffer is all-or-nothing; with random duration, partial cover is optimal. Buffer and second source are complements inside a portfolio choice but substitutes across portfolios.
+
+Table~\ref{tab:breakeven} evaluates Proposition~\ref{prop:breakeven} at the calibrated parameters. 
