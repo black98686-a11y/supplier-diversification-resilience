@@ -1,0 +1,7 @@
+usion}
+
+Diversification is a means, not an end. A supply chain is resilient not because it has many sources, but because those sources can fail independently. That independence is a property of the geography, transport corridors, technologies and raw-material dependencies that sources share.
+
+The first question was when adding a supplier improves resilience. The answer is conditional: a new source helps when $\mathbf{s}^{\top}\mathbf{r}<\mathbf{s}^{\top}\Gamma\mathbf{s}$, with the largest gain at moderate reliability, low common-cause risk, and a regional boundary crossing. ESC measures the resulting exposure, nests HHI, and reorders countries on import data.
+
+The second question was when concentration is better: when new sources lie inside the same correlation block, when their premium exceeds $\Delta^\star$ or risk aversion is below $\lambda^\star$, and when a buffer covers the interruption more cheaply. In the calibrated instance, two Chinese sources cost USD 37.4m (ESC 1.06); four 
