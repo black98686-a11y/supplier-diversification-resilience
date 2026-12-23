@@ -1,0 +1,11 @@
+but costs 14.4\% more in expectation, so the interior optimum is a property of a pre-committed portfolio. \suppsection{S3}{sec:surrogate} reports a gradient-boosted-tree surrogate: under six-fold cross-validation over six seeds, the regressor has mean regret USD 0.07m in expected cost, 0.24\% of the optimum, against USD 0.67m (1.54\%) for the classifier (\supptable{S2}{tab:ml_results}). It is a fast screen for this model, not a replacement for the solver.
+
+\section{A practical decision rule for ESC}\label{sec:rule}
+
+The analytical and empirical results give managers a short procedure that needs only purchase shares, a regional map and two correlation parameters. A firm can run it before building a full stochastic program.
+
+\subsection{The rule}
+
+\begin{enumerate}
+\item \emph{Compute shares and HHI.} List volume shares $s_i$ of all significant sources and compute $\text{HHI}=\sum_i s_i^2$.
+\item \emph{Group sources into regions.} Assign each source to a region that shares a shock bounda
