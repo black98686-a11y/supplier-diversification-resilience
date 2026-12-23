@@ -1,0 +1,5 @@
+. An equilibrium model in which the premium reflects correlation would ask whether markets under-provide independence. Fixed costs stand in for coordination and quality costs; at USD 4--8k and a sweep from $0.5\times$ to $8\times$, they test insensitivity to small charges, not a full supplier-development programme.
+
+\emph{Demand and lead-time uncertainty in the break-even test.} Proposition~\ref{prop:breakeven} assumes deterministic demand and a single replenishment lead time. \supptable{S8}{tab:breakeven_robust} relaxes both in simulation: demand variability changes the premium by at most 0.16 USD per unit, and an eight-week lead time raises it to about USD 3.5 per unit. The closed form is therefore a useful approximation, not a general result for arbitrary demand processes. The surrogate in \suppsection{S3}{sec:surrogate} adds a further limit: it is fitted to this model and this instance family, and its low regret is not a guarantee outside them.
+
+\section{Conclusion}\label{sec:concl
