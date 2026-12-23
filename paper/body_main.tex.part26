@@ -1,0 +1,10 @@
+t{ESC}\le 1/\text{HHI}$ also hold, so ESC never exceeds the HHI-based count.
+\end{proposition}
+
+\begin{corollary}[Non-comparability of HHI]\label{cor:hhi}
+Two portfolios with equal HHI can have different effective source counts, so different joint-failure probabilities, whenever their correlation structures differ. Consequently HHI is not a sufficient statistic for the resilience of a supply base, and rankings by HHI are not invariant to the risk environment.
+\end{corollary}
+
+To see the corollary, take two equal-share suppliers in the same region ($\rho_s=0.87$, $\rho_c=0.36$): ESC is 1.07. Put them in different regions: ESC is 1.47. Both portfolios have HHI 0.5.
+
+HHI is ESC evaluated at $\rho=0$, the best case. Part (v) gives a marginal rule: a new source raises ESC if and only if $\mathbf{s}^{\top}\mathbf{r}<\mathbf{s}^{\top}\Gamma\mathbf{s}$. Part (iv) depends only on regional shares and HHI, which Section~\ref{sec:data} applies to imports. In the calibrated study, holding weights f
