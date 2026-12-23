@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\caption{Portfolios chosen as the CVaR weight rises. $\lambda$ is the weight on CVaR$_{95}$; all figures are out-of-sample. The table shows the sharp knee at $\lambda=0.2$: a small risk weight buys most of the tail reduction.}\label{tab:frontier}
+\begin{tabular}{rlrrrrr}\toprule
+$\lambda$ & Optimal portfolio & HHI & ESC & $E[\text{cost}]$ & CVaR$_{95}$ & Fill\\
+ & & & & (USD m) & (USD m) & (\%) \\\midrule
+0.00 & CN1+CN2 & 0.855 & 1.02 & 37.31 & 59.81 & 98.95 \\
+0.05 & CN1+CN2+KR & 0.728 & 1.15 & 37.12 & 55.25 & 99.27 \\
+0.10 & CN1+CN2+KR+TW & 0.612 & 1.28 & 37.31 & 50.31 & 99.54 \\
+0.20 & CN1+CN2+KR+TW & 0.602 & 1.29 & 37.59 & 47.99 & 99.65 \\
+0.35 & CN1+CN2+KR+TW & 0.465 & 1.51 & 38.36 & 44.91 & 99.74 \\
+0.50 & CN1+CN2+KR+TW & 0.450 & 1.50 & 38.94 & 43.93 & 99.79 \\
+0.75 & CN1+CN2+KR+TW & 0.513 & 1.41 & 40.49 & 43.76 & 99.87 \\
+0.90 & CN1+CN2+KR+TW & 0.513 & 1.41 & 40.49 & 43.76 & 99.87 \\
+\bottomrule
+\end{tabular}\end{table}
