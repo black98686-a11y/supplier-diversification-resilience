@@ -1,0 +1,8 @@
+. Both types of event last a random number of weeks $L$ with distribution $G$ independent of the event type. A buffer of $q$ weeks of demand ($B=qD$ units) costs $k=c+h_T$ per unit, where $c$ is the purchase price and $h_T$ the holding cost over the horizon; unmet demand costs $b$ per unit. A second source in another region is immune to regional events. Define
+\begin{equation}
+W(r)=\max_{q\ge0}\Big\{bDr\,\E\min(L,q)-kqD\Big\}.\label{eq:W}
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(i)] the optimal buffer cover under interruption probability $r$ is $q^\star(r)=0$ if $br\le k$, and otherwise the smallest $q$ with $\Pr(L>q)\le k/(br)$; $W(r)$ is the value of the buffer relative to no buffer;
+\item[(ii)] the single-source portfolio with its optimal buffer costs $cDT+bD\,p\,\E[L]-W(p)+\ldots$ and the dual-source portfolio costs $cDT+\Delta DT+F+bD\,u\,\E[L]-W(u)+\ldots$, where $p=u+(1-u)w$, $\Delta$ is the unit price premium of the second source and $F$ its fixed qualification cost (the e
