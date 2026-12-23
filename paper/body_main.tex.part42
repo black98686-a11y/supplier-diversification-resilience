@@ -1,0 +1,5 @@
+HI suggests. The bootstrap intervals do not overlap between the two-source and four-source portfolios, so the 8.4\% expected-cost increase and the 13.5\% CVaR reduction are statistically sharp.
+
+\emph{Resilience instead comes from crossing a regional boundary}. A Korean source in place of a second Chinese source costs USD 0.85m more in expectation and lowers CVaR$_{95}$ by USD 1.07m. Adding Korea and Taiwan costs USD 1.54m more than the two-Chinese portfolio and lowers CVaR$_{95}$ by USD 6.43m, to 51.84m. The four-source portfolio (both Chinese, Korea, Taiwan, US) has the lowest tail among constrained archetypes at USD 50.42m, 13.5\% below the two-Chinese portfolio and 22.1\% below single sourcing, for 8.4\% and 7.5\% more expected cost. Re-optimising at $\lambda=0.75$ lowers the tail to USD 43.76m (Table~\ref{tab:frontier}).
+
+\emph{Full diversification destroys value}. All six suppliers raise expected cost to USD 51.64m, 38\% above the mean-optimal portfolio, and CVaR$_{95}$ is USD 54
