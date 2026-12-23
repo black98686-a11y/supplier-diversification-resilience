@@ -1,0 +1,5 @@
+7.3m) exceeds the optimiser's objective (USD 30.1m) by about 24\%; we report both and never rank policies on the objective. \suppsection{S2}{sec:oprules} shows that a receding-horizon policy lowers expected cost by 2.7--4.3\% for the concentrated and four-source portfolios, and a clairvoyant benchmark by 15--24\%, while the portfolio ranking is preserved. A state-dependent multi-stage program remains a natural next step.
+
+\emph{Uncertainty intervals.} The bootstrap intervals reported above measure simulation noise over the common 3{,}000-year evaluation sample; they do not capture model, calibration or scenario-generation uncertainty. On that measure the four-source advantage over the three-source portfolio is not statistically sharp: CVaR$_{95}$ is USD 50.42m (95\% CI 49.40--51.55m) against USD 51.84m (95\% CI 50.66--53.16m).\footnote{See the bootstrap note in Section~\ref{sec:results}.}
+
+\emph{Static correlation structure.} Hazard rates are constant and the regional assignment is exo
