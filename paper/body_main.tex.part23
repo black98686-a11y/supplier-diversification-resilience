@@ -1,0 +1,16 @@
+d idiosyncratic failure probability $v$. The joint failure probability of two sources in the \emph{same} region is
+\begin{equation}
+\pi_{\text{same}}=u+(1-u)\big[w+(1-w)v^{2}\big],
+\end{equation}
+and of two sources in \emph{different} regions
+\begin{equation}
+\pi_{\text{cross}}=u+(1-u)\big[w+(1-w)v\big]^{2}.
+\end{equation}
+Hence the reduction in joint-failure probability obtained by crossing the regional boundary is exactly
+\begin{equation}
+\pi_{\text{same}}-\pi_{\text{cross}}=(1-u)\,w\,(1-w)\,(1-v)^{2}\;\ge\;0,\label{eq:premium}
+\end{equation}
+and the monetary value of doing so is $bD$ times \eqref{eq:premium}.
+\end{proposition}
+
+Equation \eqref{eq:premium} is the paper's central analytical object. A second source earns its keep through $w(1-w)(1-v)^2$. The term peaks at $w=1/2$; it falls quadratically as suppliers become reliable and vanishes under a global hazard. Two suppliers in the same region capture none of it, and a third inside that region adds nothing. Counting suppliers is 
