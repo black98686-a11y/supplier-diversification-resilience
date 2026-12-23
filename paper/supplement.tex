@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\usepackage[numbers,square,sort&compress]{natbib}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{\bfseries Supplementary Material for\\
+Diversification Is Not Always Resilience:\\
+Correlated Disruption, Effective Source Count, and the\\
+Economics of Supplier Portfolios}
+\author{Working paper}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent This file contains the proofs, the operating-rule comparison, the surrogate, additional computational robustness checks, and Appendices A--F for the main paper. Section and table numbers in this file are prefixed with S.
+
+\input{body_supp}
+
+\end{document}

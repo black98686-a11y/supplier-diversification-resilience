@@ -1,0 +1,35 @@
+\section{Proofs}\label{app:proofs}
+
+This section gives the proofs of Propositions 1--5 and the two corollaries in Section~4 of the main paper.
+
+\subsection*{Proof of Proposition 1 (super-event benchmark)}
+
+All sources fail if and only if the global event occurs, or it does not and every source fails independently. The probability is $u+(1-u)v^n$, in which case the whole demand $D$ is lost. Linearity of expectation gives $\mathrm{SC}(n)=bD[u+(1-u)v^n]$; subtracting the expression for $n-1$ gives $\Delta(n)=bD(1-u)v^{n-1}(1-v)$.
+
+\subsection*{Proof of Corollary 1 (hump shape)}
+
+Differentiate $\Delta(n)=bD(1-u)v^{n-1}(1-v)$ with respect to $v$. The derivative has the sign of $(n-1)v^{n-2}-nv^{n-1}=v^{n-2}[(n-1)-nv]$, which is positive for $v<(n-1)/n$ and negative for $v>(n-1)/n$. The dependence on $u$, $b$ and $D$ is immediate from the same expression.
+
+\subsection*{Proof of Proposition 2 (cross-region premium)}
+
+A source fails if the global event occurs, or its region's event occurs, or it fails idiosyncratically. For same-region sources the region term is shared, so the failure probability is $u+(1-u)[w+(1-w)v^2]$. For cross-region sources the two regional events and the two idiosyncratic events are combined, so the failure probability is $u+(1-u)[w+(1-w)v]^2$. Expanding and subtracting yields $(1-u)w(1-w)(1-v)^2$.
+
+\subsection*{Proof of Proposition 3 (effective source count)}
+
+Parts (i) and (ii) follow by substituting $\Gamma=I$ and $\Gamma=\1\1^{\top}$. For (iii), $\mathbf{s}^{\top}\Gamma\mathbf{s}=\rho(\sum s_i)^2+(1-\rho)\sum s_i^2=\rho+(1-\rho)\text{HHI}$. For (iv), write $\Gamma=\rho_c\1\1^{\top}+(\rho_s-\rho_c)\bigoplus_r \1_r\1_r^{\top}+(1-\rho_s)I$ and evaluate $\mathbf{s}^{\top}\Gamma\mathbf{s}$ term by term, using $\sum_r(\sum_{i\in r}s_i)^2=\sum_rS_r^2$. For (v), let the incumbent shares be $(1-\varepsilon)\mathbf{s}$ and the new share be $\varepsilon$. Then
+\[
+Q(\varepsilon)=(1-\varepsilon)^2\mathbf{s}^{\top}\Gamma\mathbf{s}+2\varepsilon(1-\varepsilon)\mathbf{s}^{\top}\mathbf{r}+\varepsilon^2.
+\]
+Differentiating, $Q'(0)=-2\mathbf{s}^{\top}\Gamma\mathbf{s}+2\mathbf{s}^{\top}\mathbf{r}$, and $\partial\,\text{ESC}/\partial\varepsilon=-Q'/Q^2$. Finally, $\Gamma$ is positive semidefinite, so $\mathbf{s}^{\top}\Gamma\mathbf{s}\le(\1^{\top}\mathbf{s})^2=1$; non-negative correlations give $\mathbf{s}^{\top}\Gamma\mathbf{s}=\sum_is_i^2+2\sum_{i<j}s_is_j\rho_{ij}\ge\text{HHI}$. Inverting gives the bounds.
+
+\subsection*{Proof of Corollary 2 (non-comparability of HHI)}
+
+The two-source example in Section~4 of the main paper gives two portfolios with HHI $=0.5$ and ESC $1.07$ and $1.47$. The strict inequality follows whenever the correlation structures differ and the shares are not uniform in a way that offsets the difference.
+
+\subsection*{Proof of Proposition 4 (inventory versus cross-region sourcing)}
+
+For (i), under interruption probability $r$ the expected cost of a buffer $q$ plus shortage penalty, excluding base purchase cost, is $kqD+bDr\,\E[(L-q)^+]$. Because $\E[(L-q)^+]=\E[L]-\E[\min(L,q)]$, minimising this is equivalent to maximising $W(r)$. The right derivative of $bDr\,\E[\min(L,q)]$ is $bDr\Pr(L>q)$ for $q>0$, so the objective is concave and the optimum is characterised by $bDr\Pr(L>q)=k$, or $q=0$ when $br\le k$. For (ii), under single sourcing the incumbent is interrupted with probability $u+(1-u)w=p$, and under dual sourcing both sources are interrupted only by a global event, with probability $u$. Substituting the minimal costs from (i) gives the two expressions. For (iii), subtract the dual-source cost from the single-source cost and collect terms: dual sourcing is cheaper exactly when $\Delta DT+F<W(p)-W(u)$. Rearranging gives the break-even unit price premium and the break-even fixed cost stated in the proposition.
+
+\subsection*{Proof of Proposition 5 (indifference risk aversion)}
+
+The inequality $(1-\lambda)E_B+\lambda\mathrm{CVaR}_B\le(1-\lambda)E_A+\lambda\mathrm{CVaR}_A$ rearranges to $\lambda(\Delta E+\Delta\mathrm{CVaR})\ge\Delta E$. Dividing by the positive denominator gives the expression for $\lambda^\star(A,B)$.
