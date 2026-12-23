@@ -1,0 +1,5 @@
+ent years per policy, with the optimisation scenario sample drawn separately (seed 987654321 for evaluation). Unless stated otherwise, the instance is the baseline of Table~\ref{tab:calib}, the objective is expected cost ($\lambda=\epsilon=0$), and the optimisation sample has 40 scenarios. \suppsection{S2}{sec:oprules} repeats the headline comparisons under a rolling-horizon policy and a clairvoyant benchmark.\footnote{Uncertainty intervals are percentile bootstrap intervals over the common 3{,}000-year evaluation sample: 5{,}000 resamples with replacement, seed 20261223. They measure simulation noise only, not model or calibration uncertainty.}
+
+\subsection{The closed forms hold}
+
+Table~\ref{tab:theory} compares $u+(1-u)v^{n}$ with a 400{,}000-path simulation over a grid of $u$, $v$ and $n$; the largest deviation is $2.0\times10^{-3}$, within Monte-Carlo error. Table~\ref{tab:breakeven} reports the analogous check for Proposition~\ref{prop:breakeven}: closed form and simulation agree 
