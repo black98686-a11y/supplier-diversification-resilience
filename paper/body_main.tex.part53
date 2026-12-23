@@ -1,0 +1,10 @@
+ That is economically correct and managerially absurd, and it shows that resilience statements are statements about the relative price of failure.
+
+The decision rule fits existing procurement routines. A category manager already collects supplier shares for HHI reporting; adding a regional tag and two correlation parameters turns that report into an ESC screen. On US integrated-circuit imports, HHI reports 7.3 effective suppliers while ESC reports fewer than two. The break-even premium (USD 1.45 per unit, 95\% CI 1.42--1.47) sets the maximum price for a cross-region source, and $\lambda^\star=0.29$ sets the minimum risk aversion that justifies it.
+
+
+\section{Limitations and future research}\label{sec:limits}
+
+Six limitations bound our claims.
+
+\emph{Operating rule and optimiser--simulator gap.} The optimiser's recourse sees the full scenario path, so its objective is a lower bound on achievable cost, while the stationary simulator is myopic. The simulated cost of the free policy (USD 3
