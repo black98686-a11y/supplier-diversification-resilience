@@ -1,0 +1,45 @@
+reporter,product,year,total_imports_bn,n_partners,hhi,n_eff,top_region,top_region_share,esc_base,esc_low,esc_indep,region_shares
+Brazil,8507,2022,0.806,24,0.4553,2.2,East Asia,0.78,1.36,1.63,2.2,East Asia 78.0%; Southeast Asia 10.3%; Europe 4.9%; North America 4.5%
+Brazil,8507,2023,0.778,23,0.451,2.22,East Asia,0.76,1.38,1.67,2.22,East Asia 76.0%; Southeast Asia 11.8%; Europe 6.4%; North America 4.6%
+Brazil,8542,2022,5.897,18,0.1819,5.5,East Asia,0.724,1.47,2.07,5.5,East Asia 72.4%; Southeast Asia 23.3%; North America 2.2%; Europe 1.0%
+Brazil,8542,2023,4.865,19,0.1883,5.31,East Asia,0.741,1.45,2.03,5.31,East Asia 74.1%; Southeast Asia 21.3%; North America 2.1%; Europe 1.0%
+China,8507,2022,3.933,24,0.1115,8.97,East Asia,0.429,1.84,2.9,8.97,East Asia 42.9%; Southeast Asia 30.9%; Europe 23.0%; North America 2.4%
+China,8507,2023,3.111,23,0.1051,9.51,East Asia,0.39,1.87,3.0,9.51,East Asia 39.0%; Europe 30.7%; Southeast Asia 25.8%; North America 3.3%
+China,8542,2022,416.525,17,0.2132,4.69,East Asia,0.755,1.44,1.98,4.69,East Asia 75.5%; Southeast Asia 16.7%; North America 3.7%; Europe 2.5%
+China,8542,2023,350.139,17,0.2126,4.7,East Asia,0.765,1.43,1.96,4.7,East Asia 76.5%; Southeast Asia 16.1%; North America 3.2%; Europe 2.3%
+Germany,8507,2022,20.693,29,0.2537,3.94,East Asia,0.488,1.59,2.17,3.94,East Asia 48.8%; Europe 47.7%; Southeast Asia 1.4%; North America 0.8%
+Germany,8507,2023,30.279,27,0.2836,3.53,East Asia,0.514,1.56,2.09,3.53,East Asia 51.4%; Europe 46.2%; Southeast Asia 0.9%; North America 0.6%
+Germany,8542,2022,23.887,29,0.1079,9.27,East Asia,0.44,1.87,2.98,9.27,East Asia 44.0%; Southeast Asia 31.3%; Europe 12.0%; North America 9.6%
+Germany,8542,2023,25.189,29,0.108,9.26,East Asia,0.433,1.87,2.98,9.26,East Asia 43.3%; Southeast Asia 30.7%; Europe 16.5%; North America 7.8%
+India,8507,2022,3.221,19,0.5057,1.98,East Asia,0.91,1.18,1.38,1.98,East Asia 91.0%; Southeast Asia 5.8%; Europe 1.7%; North America 0.9%
+India,8507,2023,3.82,15,0.6693,1.49,East Asia,0.924,1.13,1.24,1.49,East Asia 92.4%; Southeast Asia 5.2%; Europe 1.4%; North America 0.6%
+India,8542,2022,16.122,20,0.1949,5.13,East Asia,0.776,1.42,1.97,5.13,East Asia 77.6%; Southeast Asia 11.8%; Europe 7.3%; North America 1.9%
+India,8542,2023,19.215,15,0.3334,3.0,East Asia,0.888,1.24,1.56,3.0,East Asia 88.8%; Southeast Asia 8.2%; North America 1.5%; Middle East & West Asia 0.7%
+Japan,8507,2022,2.971,19,0.3665,2.73,East Asia,0.767,1.39,1.75,2.73,East Asia 76.7%; Southeast Asia 12.7%; North America 6.3%; Europe 3.3%
+Japan,8507,2023,3.839,17,0.4853,2.06,East Asia,0.835,1.28,1.51,2.06,East Asia 83.5%; Southeast Asia 7.2%; North America 5.1%; Europe 2.9%
+Japan,8542,2022,31.667,19,0.3646,2.74,East Asia,0.743,1.43,1.8,2.74,East Asia 74.3%; Southeast Asia 12.7%; North America 8.6%; Europe 3.6%
+Japan,8542,2023,28.686,16,0.4039,2.48,East Asia,0.738,1.42,1.76,2.48,East Asia 73.8%; Southeast Asia 13.6%; North America 7.5%; Europe 3.6%
+Korea,8507,2022,6.089,10,0.8574,1.17,East Asia,0.939,1.09,1.12,1.17,East Asia 93.9%; North America 2.4%; Southeast Asia 1.9%; Europe 1.8%
+Korea,8507,2023,8.83,8,0.8918,1.12,East Asia,0.953,1.06,1.09,1.12,East Asia 95.3%; Europe 1.9%; North America 1.4%; Southeast Asia 1.3%
+Korea,8542,2022,62.4,15,0.2527,3.96,East Asia,0.789,1.39,1.86,3.96,East Asia 78.9%; Southeast Asia 11.1%; North America 4.2%; Other 4.0%
+Korea,8542,2023,51.686,15,0.2357,4.24,East Asia,0.776,1.41,1.91,4.24,East Asia 77.6%; Southeast Asia 13.4%; North America 4.9%; Europe 2.0%
+Mexico,8507,2022,3.456,18,0.2562,3.9,Europe,0.482,1.74,2.42,3.9,Europe 48.2%; East Asia 32.1%; North America 13.9%; Southeast Asia 5.6%
+Mexico,8507,2023,4.777,17,0.2241,4.46,Europe,0.438,1.81,2.61,4.46,Europe 43.8%; East Asia 26.4%; North America 22.8%; Southeast Asia 6.6%
+Mexico,8542,2022,26.342,21,0.1688,5.92,Southeast Asia,0.458,1.72,2.54,5.92,Southeast Asia 45.8%; East Asia 41.8%; North America 6.1%; Latin America 3.2%
+Mexico,8542,2023,24.054,22,0.1391,7.19,Southeast Asia,0.436,1.76,2.67,7.19,Southeast Asia 43.6%; East Asia 42.3%; North America 6.3%; Latin America 3.8%
+Netherlands,8507,2022,2.755,36,0.2286,4.38,East Asia,0.564,1.68,2.36,4.38,East Asia 56.4%; Europe 27.8%; North America 6.5%; Southeast Asia 6.1%
+Netherlands,8507,2023,3.172,31,0.2953,3.39,East Asia,0.573,1.64,2.2,3.39,East Asia 57.3%; Europe 27.9%; North America 7.7%; Southeast Asia 4.9%
+Netherlands,8542,2022,5.687,30,0.0779,12.83,Southeast Asia,0.375,1.98,3.34,12.83,Southeast Asia 37.5%; East Asia 31.4%; Europe 10.5%; North America 7.5%
+Netherlands,8542,2023,5.354,29,0.0845,11.83,Southeast Asia,0.406,1.94,3.2,11.83,Southeast Asia 40.6%; East Asia 27.0%; Europe 20.7%; North America 6.6%
+United Kingdom,8507,2022,3.276,35,0.1876,5.33,East Asia,0.573,1.66,2.4,5.33,East Asia 57.3%; Europe 30.3%; North America 5.1%; Southeast Asia 4.1%
+United Kingdom,8507,2023,4.34,32,0.2379,4.2,East Asia,0.59,1.64,2.28,4.2,East Asia 59.0%; Europe 27.3%; North America 8.8%; Southeast Asia 2.3%
+United Kingdom,8542,2022,3.229,30,0.1017,9.83,East Asia,0.454,1.85,2.96,9.83,East Asia 45.4%; Southeast Asia 31.7%; Europe 11.5%; North America 8.4%
+United Kingdom,8542,2023,2.798,33,0.1126,8.88,East Asia,0.463,1.85,2.93,8.88,East Asia 46.3%; Southeast Asia 30.0%; North America 9.9%; Europe 9.7%
+United States,8507,2022,23.91,23,0.2617,3.82,East Asia,0.767,1.42,1.9,3.82,East Asia 76.7%; Europe 8.0%; North America 6.9%; Southeast Asia 6.7%
+United States,8507,2023,29.773,18,0.3217,3.11,East Asia,0.795,1.37,1.76,3.11,East Asia 79.5%; Europe 8.7%; Southeast Asia 5.6%; North America 5.0%
+United States,8542,2022,43.685,22,0.1617,6.18,Southeast Asia,0.475,1.78,2.68,6.18,Southeast Asia 47.5%; East Asia 34.1%; Europe 7.9%; North America 5.2%
+United States,8542,2023,36.063,22,0.137,7.3,Southeast Asia,0.419,1.86,2.9,7.3,Southeast Asia 41.9%; East Asia 35.0%; Europe 8.1%; Middle East & West Asia 5.9%
+Viet Nam,8507,2022,4.075,10,0.5224,1.91,East Asia,0.906,1.18,1.37,1.91,East Asia 90.6%; Southeast Asia 6.4%; Europe 3.0%; South Asia 0.0%
+Viet Nam,8507,2023,3.482,11,0.6054,1.65,East Asia,0.958,1.1,1.24,1.65,East Asia 95.8%; Europe 2.3%; Southeast Asia 1.8%; Other 0.0%
+Viet Nam,8542,2022,54.344,15,0.2063,4.85,East Asia,0.8,1.39,1.9,4.85,East Asia 80.0%; North America 6.8%; Europe 6.2%; Southeast Asia 4.7%
+Viet Nam,8542,2023,48.094,15,0.1803,5.55,East Asia,0.766,1.45,2.03,5.55,East Asia 76.6%; North America 8.4%; Europe 6.3%; Southeast Asia 4.6%

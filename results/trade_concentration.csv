@@ -1,0 +1,45 @@
+reporter,product,product_name,year,total_imports_bn,n_partners,hhi,top1,top1_partner,top3,effective_n,top5
+Brazil,8507,Electric accumulators (HS 8507),2022,0.806,24,0.4553,0.6654,China,0.7928,2.2,China 66.5%; Viet Nam 7.5%; Japan 5.3%; United States 3.9%; Korea 3.2%
+Brazil,8507,Electric accumulators (HS 8507),2023,0.778,23,0.451,0.6591,China,0.8154,2.22,China 65.9%; Viet Nam 10.0%; Japan 5.7%; United States 4.0%; Germany 3.0%
+China,8507,Electric accumulators (HS 8507),2022,3.933,24,0.1115,0.1661,Japan,0.4583,8.97,Japan 16.6%; Malaysia 16.6%; Korea 12.6%; China 12.0%; Singapore 9.7%
+China,8507,Electric accumulators (HS 8507),2023,3.111,23,0.1051,0.1682,Malaysia,0.4417,9.51,Malaysia 16.8%; Korea 14.8%; Germany 12.6%; Japan 11.4%; China 10.9%
+Germany,8507,Electric accumulators (HS 8507),2022,20.693,29,0.2537,0.4292,China,0.7792,3.94,China 42.9%; Poland 21.2%; Hungary 13.9%; Czechia 5.3%; Korea 4.3%
+Germany,8507,Electric accumulators (HS 8507),2023,30.279,27,0.2836,0.4707,China,0.8055,3.53,China 47.1%; Poland 17.8%; Hungary 15.7%; Czechia 6.4%; Korea 3.5%
+India,8507,Electric accumulators (HS 8507),2022,3.221,19,0.5057,0.6973,China,0.8803,1.98,China 69.7%; Hong Kong SAR 11.2%; Korea 7.1%; Japan 2.7%; Singapore 2.2%
+India,8507,Electric accumulators (HS 8507),2023,3.82,15,0.6693,0.8137,China,0.919,1.49,China 81.4%; Korea 5.9%; Japan 4.6%; Viet Nam 3.8%; Germany 0.7%
+Japan,8507,Electric accumulators (HS 8507),2022,2.971,19,0.3665,0.5731,China,0.8059,2.73,China 57.3%; Korea 16.4%; Singapore 6.8%; United States 6.2%; Viet Nam 3.4%
+Japan,8507,Electric accumulators (HS 8507),2023,3.839,17,0.4853,0.6795,China,0.8666,2.06,China 67.9%; Korea 13.8%; United States 4.9%; Viet Nam 3.1%; Singapore 2.2%
+Korea,8507,Electric accumulators (HS 8507),2022,6.089,10,0.8574,0.9254,China,0.9631,1.17,China 92.5%; United States 2.3%; Viet Nam 1.4%; Japan 1.2%; Germany 0.6%
+Korea,8507,Electric accumulators (HS 8507),2023,8.83,8,0.8918,0.9441,China,0.9679,1.12,China 94.4%; United States 1.4%; Viet Nam 1.0%; Poland 0.9%; Japan 0.8%
+Mexico,8507,Electric accumulators (HS 8507),2022,3.456,18,0.2562,0.4281,Poland,0.7805,3.9,Poland 42.8%; China 21.5%; United States 13.7%; Japan 5.2%; Korea 5.0%
+Mexico,8507,Electric accumulators (HS 8507),2023,4.777,17,0.2241,0.3573,Poland,0.7762,4.46,Poland 35.7%; United States 22.7%; China 19.2%; Malaysia 5.6%; Hungary 4.2%
+Netherlands,8507,Electric accumulators (HS 8507),2022,2.755,36,0.2286,0.4382,China,0.6587,4.38,"China 43.8%; Germany 16.0%; United States 6.1%; Hong Kong SAR 4.4%; Other Asia, nes (incl. Taiwan) 3.6%"
+Netherlands,8507,Electric accumulators (HS 8507),2023,3.172,31,0.2953,0.507,China,0.75,3.39,China 50.7%; Germany 17.3%; United States 7.0%; Viet Nam 2.6%; Belgium 2.2%
+United Kingdom,8507,Electric accumulators (HS 8507),2022,3.276,35,0.1876,0.3811,China,0.6263,5.33,China 38.1%; Germany 13.9%; Japan 10.7%; Korea 6.4%; Hungary 5.0%
+United Kingdom,8507,Electric accumulators (HS 8507),2023,4.34,32,0.2379,0.4447,China,0.6747,4.2,China 44.5%; Germany 13.9%; Japan 9.1%; United States 8.5%; Korea 4.4%
+United States,8507,Electric accumulators (HS 8507),2022,23.91,23,0.2617,0.4568,China,0.7546,3.82,China 45.7%; Korea 17.4%; Japan 12.4%; Mexico 6.4%; Viet Nam 3.4%
+United States,8507,Electric accumulators (HS 8507),2023,29.773,18,0.3217,0.5321,China,0.7861,3.11,China 53.2%; Korea 14.9%; Japan 10.6%; Mexico 4.6%; Hungary 2.8%
+Viet Nam,8507,Electric accumulators (HS 8507),2022,4.075,10,0.5224,0.7064,China,0.8997,1.91,China 70.6%; Korea 11.9%; Hong Kong SAR 7.5%; Malaysia 5.5%; Germany 2.6%
+Viet Nam,8507,Electric accumulators (HS 8507),2023,3.482,11,0.6054,0.7671,China,0.947,1.65,China 76.7%; Hong Kong SAR 10.3%; Korea 7.7%; Germany 1.8%; Malaysia 1.0%
+Brazil,8542,Integrated circuits (HS 8542),2022,5.897,18,0.1819,0.2761,China,0.6879,5.5,"China 27.6%; Korea 22.6%; Other Asia, nes (incl. Taiwan) 18.5%; Viet Nam 12.2%; Malaysia 5.3%"
+Brazil,8542,Integrated circuits (HS 8542),2023,4.865,19,0.1883,0.2841,China,0.7075,5.31,"China 28.4%; Korea 22.3%; Other Asia, nes (incl. Taiwan) 20.0%; Viet Nam 11.5%; Malaysia 5.2%"
+China,8542,Integrated circuits (HS 8542),2022,416.525,17,0.2132,0.3817,"Other Asia, nes (incl. Taiwan)",0.7071,4.69,"Other Asia, nes (incl. Taiwan) 38.2%; Korea 20.3%; China 12.2%; Malaysia 7.1%; Japan 4.8%"
+China,8542,Integrated circuits (HS 8542),2023,350.139,17,0.2126,0.3852,"Other Asia, nes (incl. Taiwan)",0.7055,4.7,"Other Asia, nes (incl. Taiwan) 38.5%; Korea 18.7%; China 13.3%; Malaysia 6.5%; Japan 5.9%"
+Germany,8542,Integrated circuits (HS 8542),2022,23.887,29,0.1079,0.2117,"Other Asia, nes (incl. Taiwan)",0.4753,9.27,"Other Asia, nes (incl. Taiwan) 21.2%; Malaysia 13.2%; China 13.1%; United States 9.1%; Thailand 7.9%"
+Germany,8542,Integrated circuits (HS 8542),2023,25.189,29,0.108,0.2257,"Other Asia, nes (incl. Taiwan)",0.4557,9.26,"Other Asia, nes (incl. Taiwan) 22.6%; Malaysia 12.7%; China 10.3%; Thailand 8.0%; Philippines 8.0%"
+India,8542,Integrated circuits (HS 8542),2022,16.122,20,0.1949,0.3137,China,0.6996,5.13,"China 31.4%; Hong Kong SAR 24.6%; Korea 14.0%; Singapore 9.7%; Other Asia, nes (incl. Taiwan) 6.3%"
+India,8542,Integrated circuits (HS 8542),2023,19.215,15,0.3334,0.5237,China,0.8538,3.0,"China 52.4%; Other Asia, nes (incl. Taiwan) 19.7%; Korea 13.3%; Japan 2.8%; Malaysia 2.6%"
+Japan,8542,Integrated circuits (HS 8542),2022,31.667,19,0.3646,0.5836,"Other Asia, nes (incl. Taiwan)",0.7515,2.74,"Other Asia, nes (incl. Taiwan) 58.4%; United States 8.5%; China 8.3%; Korea 7.3%; Malaysia 4.2%"
+Japan,8542,Integrated circuits (HS 8542),2023,28.686,16,0.4039,0.6216,"Other Asia, nes (incl. Taiwan)",0.7573,2.48,"Other Asia, nes (incl. Taiwan) 58.4%; United States 7.5%; China 6.1%; Korea 5.5%; Malaysia 4.1%"
+Korea,8542,Integrated circuits (HS 8542),2022,62.4,15,0.2527,0.3767,China,0.7725,3.96,"China 37.7%; Other Asia, nes (incl. Taiwan) 31.1%; Japan 8.5%; Singapore 4.7%; United States 4.0%"
+Korea,8542,Integrated circuits (HS 8542),2023,51.686,15,0.2357,0.3344,"Other Asia, nes (incl. Taiwan)",0.7576,4.24,"Other Asia, nes (incl. Taiwan) 33.4%; China 32.5%; Japan 9.8%; Singapore 5.7%; United States 4.8%"
+Mexico,8542,Integrated circuits (HS 8542),2022,26.342,21,0.1688,0.3113,Malaysia,0.646,5.92,"Malaysia 31.1%; China 18.5%; Other Asia, nes (incl. Taiwan) 14.9%; Viet Nam 6.5%; Korea 6.2%"
+Mexico,8542,Integrated circuits (HS 8542),2023,24.054,22,0.1391,0.2456,Malaysia,0.5724,7.19,"Malaysia 24.6%; Other Asia, nes (incl. Taiwan) 17.4%; China 15.3%; Viet Nam 10.9%; Korea 7.2%"
+Netherlands,8542,Integrated circuits (HS 8542),2022,5.687,30,0.0779,0.1276,Hong Kong SAR,0.3582,12.83,Hong Kong SAR 12.8%; Malaysia 12.7%; Singapore 10.4%; China 7.8%; Partner 188 6.9%
+Netherlands,8542,Integrated circuits (HS 8542),2023,5.354,29,0.0845,0.1433,Germany,0.3861,11.83,"Germany 14.3%; Philippines 13.0%; Malaysia 11.3%; China 8.7%; Other Asia, nes (incl. Taiwan) 8.0%"
+United Kingdom,8542,Integrated circuits (HS 8542),2022,3.229,30,0.1017,0.1721,Malaysia,0.4845,9.83,"Malaysia 17.2%; Other Asia, nes (incl. Taiwan) 16.2%; China 15.1%; United States 7.7%; Korea 7.5%"
+United Kingdom,8542,Integrated circuits (HS 8542),2023,2.798,33,0.1126,0.2292,"Other Asia, nes (incl. Taiwan)",0.4819,8.88,"Other Asia, nes (incl. Taiwan) 22.9%; Malaysia 13.7%; China 11.6%; United States 9.4%; Korea 8.9%"
+United States,8542,Integrated circuits (HS 8542),2022,43.685,22,0.1617,0.3246,Malaysia,0.5809,6.18,"Malaysia 32.5%; Other Asia, nes (incl. Taiwan) 18.5%; Korea 7.1%; China 6.0%; Ireland 5.4%"
+United States,8542,Integrated circuits (HS 8542),2023,36.063,22,0.137,0.2684,Malaysia,0.5382,7.3,"Malaysia 26.8%; Other Asia, nes (incl. Taiwan) 20.3%; Korea 6.7%; Israel 5.8%; China 5.1%"
+Viet Nam,8542,Integrated circuits (HS 8542),2022,54.344,15,0.2063,0.3586,Korea,0.7163,4.85,"Korea 35.9%; China 18.0%; Other Asia, nes (incl. Taiwan) 17.7%; Japan 7.6%; United States 6.0%"
+Viet Nam,8542,Integrated circuits (HS 8542),2023,48.094,15,0.1803,0.3049,Korea,0.6747,5.55,"Korea 30.5%; Other Asia, nes (incl. Taiwan) 18.5%; China 18.5%; Japan 8.6%; United States 7.8%"
