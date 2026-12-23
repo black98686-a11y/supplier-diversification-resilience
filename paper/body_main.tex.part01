@@ -1,1 +1,3 @@
-PLACEHOLDER
+\section{Introduction}\label{sec:intro}
+
+Avoiding dependence on a single supplier is close to a settled prescription. Textbooks teach it, and the analytical literature has supported it for decades. The T\={o}hoku earthquake, the pandemic, the Suez blockage and the semiconductor shortage all pointed the same way: concentration was the weakness, a second source was the fix \citep{ivanov2020predicting}. Policy documents compute a Herfindahl--Hirschman index (HHI) for import concentration and flag high values \citep{oecd2023semiconductors,iea2026}.
