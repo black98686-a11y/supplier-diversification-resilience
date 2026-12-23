@@ -1,0 +1,11 @@
+\citep{dada2007,tomlin2006,wang2010} & \textendash & \textendash & partial & \checkmark & \textendash & \checkmark\\
+Correlated yields \citep{correlatedyield2021} & \checkmark & \textendash & \checkmark & \textendash & \textendash & \checkmark\\
+Regional/global scenarios \citep{sawik2014,sawik2022} & \checkmark & \checkmark & \checkmark & \checkmark & \textendash & \textendash\\
+Wasserstein DRO sourcing \citep{wasserstein2026ssao} & partial & \textendash & \checkmark & \checkmark & \textendash & \textendash\\
+Empirical concentration \citep{polyviou2023,jiang2023} & \textendash & \textendash & \textendash & \textendash & n/a & \textendash\\
+\textbf{This paper} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:gap} places the contribution. Some models have correlation but no economic threshold. Others have thresholds but assume independent suppliers. Empirical work has neither an explicit loss model nor 
