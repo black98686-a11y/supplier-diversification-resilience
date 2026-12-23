@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+\input{author.tex}
+
+\begin{document}
+
+\begin{flushleft}
+Editor-in-Chief\\
+International Journal of Production Economics\\
+Elsevier
+\end{flushleft}
+
+\vspace{1em}
+
+Dear Editor,
+
+\vspace{0.5em}
+
+We submit the manuscript ``Diversification Is Not Always Resilience: Correlated Disruption, Effective Source Count, and the Economics of Supplier Portfolios'' for consideration as a regular research article in the International Journal of Production Economics.
+
+The paper studies how a manufacturer should choose and operate a supplier portfolio under correlated disruption. We build a two-stage mixed-integer stochastic program in which a firm picks a set of suppliers, contracted volumes, an inventory buffer and an emergency-capacity option. The model then runs the portfolio week by week under shocks that arrive at three levels---global, regional and supplier-specific. Because the shocks share a hierarchical structure, the correlation between any two suppliers is an output of the environment, not a number we set by hand.
+
+The paper contributes on four fronts. It gives closed-form results: the marginal value of an additional source is hump-shaped in supplier reliability and falls as the chance of a common-cause shock rises; crossing a regional boundary raises joint-failure protection by $(1-u)w(1-w)(1-v)^2$; and a break-even premium compares cross-region sourcing with holding inventory. It also proposes the effective source count (ESC), the inverse of correlation-weighted concentration, which nests the Herfindahl--Hirschman index (HHI) as the independent-shock case, and proves that HHI is not a sufficient statistic for resilience. Applied to UN Comtrade import data for integrated circuits, ESC shows that HHI and ESC can rank countries differently. Finally, the calibrated study, evaluated out of sample over 3,000 simulated years, quantifies the trade-off. A two-source Chinese portfolio costs USD 37.4m and has an HHI of 0.60 but an ESC of 1.06. A four-source portfolio that adds Korea, Taiwan and the United States raises expected cost by 8.4\% and cuts CVaR$_{95}$ by 13.5\%. Full diversification raises expected cost by 38\% and worsens the pre-committed tail. A 0.8\% expected-cost premium buys a 19.8\% cut in CVaR, and a small ambiguity radius gives a similar correction.
+
+The paper also reports two robustness components that speak to the review criteria of the journal. A rolling-horizon operating policy and a perfect-information benchmark confirm that the portfolio ranking is not an artefact of the myopic operating rule, and quantify the value of operational foresight. A gradient-boosted-tree surrogate, evaluated by six-fold cross-validation over six seeds (36 folds), screens the recommended archetype with a mean regret of USD 0.07m in expected cost, 0.24\% of the optimum. The paper also turns ESC into a short practical decision rule and works through an example on US integrated-circuit imports, and it tests the inventory break-even premium under demand variability and different lead-time ratios.
+
+All results rest on out-of-sample Monte-Carlo evaluation, public trade and country data, and closed-form checks of the main analytical results. The full computational pipeline is reproducible, and every table and figure is generated from the scripts in the replication package.
+
+We confirm that this manuscript is not under review at any other journal and that no part of it has been published elsewhere. All authors have approved the final version and declare no conflict of interest.
+
+\vspace{1em}
+
+Yours sincerely,\\[4pt]
+{\bf \AuthorName}\\
+{\small \AuthorAffiliation, \AuthorEmail}\\[4pt]
+\CoAuthors
+
+\end{document}
