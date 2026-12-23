@@ -1,0 +1,17 @@
+therefore not a resilience strategy.
+
+\begin{remark}[Managerial reading of Proposition~\ref{prop:cross}]\label{rem:cross}
+Proposition~\ref{prop:cross} gives the exact value of crossing a regional boundary. The gain is $(1-u)w(1-w)(1-v)^2$: it peaks at a regional hazard of one half, falls quadratically as suppliers become reliable, and vanishes under a global hazard. If any of the three factors is near zero, the gain is near zero.
+\end{remark}
+
+\subsection{Effective source count}
+
+\begin{proposition}[Effective source count]\label{prop:esc}
+Let $\mathbf{s}=(s_i)$ be a vector of volume shares and $\Gamma=(\rho_{ij})$ a correlation matrix with unit diagonal. Assume $\rho_{ij}\ge0$ for all $i,j$. Define
+\begin{equation}
+\text{ESC}(\mathbf{s},\Gamma)=\frac{1}{\mathbf{s}^{\top}\Gamma\mathbf{s}}.\label{eq:esc}
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(i)] $\text{ESC}=1/\sum_is_i^2=1/\text{HHI}$ when outages are independent;
+\item[(ii)] $\text{ESC}=1$ when all outages are perfectly correlat
