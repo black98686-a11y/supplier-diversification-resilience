@@ -1,0 +1,13 @@
+metric,target,spearman,n
+hhi,cvar95,0.0006,66
+hhi,mean_cost,-0.5068,66
+hhi,p5_fill,-0.0655,66
+hhi,stockout_prob,0.1563,66
+esc,cvar95,-0.0459,66
+esc,mean_cost,0.4845,66
+esc,p5_fill,0.0958,66
+esc,stockout_prob,-0.2082,66
+n_active,cvar95,0.0678,66
+n_active,mean_cost,0.4894,66
+n_active,p5_fill,-0.0306,66
+n_active,stockout_prob,-0.1088,66
