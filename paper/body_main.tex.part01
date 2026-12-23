@@ -1,1 +1,110 @@
-PLACEHOLDER
+\section{Introduction}\label{sec:intro}
+
+Avoiding dependence on a single supplier is close to a settled prescription. Textbooks teach it, and the analytical literature has supported it for decades. The T\={o}hoku earthquake, the pandemic, the Suez blockage and the semiconductor shortage that followed all pointed the same way. Concentration was the weakness; a second source was the fix \citep{ivanov2020predicting}. Policy documents typically compute a Herfindahl--Hirschman index (HHI) for import concentration and flag high values \citep{oecd2023semiconductors,iea2026}. The main text states each result; a separate supplement holds the proofs, the operating-rule and surrogate details, additional robustness checks and the appendices.
+
+The prescription leaves out a condition that decides its value: a second supplier helps only if it does not fail with the first. Suppliers that share a country, a port, a raw-material processor or a technology platform tend to go down together, so a portfolio built from them buys less protection per dollar than a simple count implies. The empirical record is not uniform. \citet{polyviou2023} find that concentration helped apparel buyers through COVID-19, with benefits that faded past an inflection point. \citet{jiang2023} find that concentration helps while a disruption is active and hurts during recovery. \citet{msom2021recovery} find that diversified sourcing recovers more slowly. \citet{namdar2025} document that firms diversify geographically when upstream policy uncertainty rises. No theory that treats more suppliers as automatically better can fit these results. One that asks whether a new source crosses a correlation boundary can.
+
+This paper builds that theory and measures it. The question is simple: when does adding a supplier improve resilience, and when do correlated shocks, lead-time uncertainty and the cost of adding suppliers make concentration the better choice? The answer surprised us. The cheapest portfolio is not the most resilient one, and the most resilient one is not the most diversified one: two Chinese sources have the lowest expected cost, while four sources across three regions have the lowest tail risk. A manager should therefore stop counting suppliers and start counting independent failure modes, then compare each candidate source's cost with the break-even premium and the firm's own risk aversion. Where the numbers do not settle it, we say so: the four-source portfolio's CVaR interval overlaps that of the three-source CN1+KR+TW portfolio, so that step is not statistically sharp.
+
+\subsection{Approach and findings}
+
+A manufacturer buys one critical input over $T$ weeks. Before seeing any shock, the firm picks suppliers, contracts weekly volume, sets an inventory buffer and reserves emergency capacity. During the horizon it draws on contracted volume, tops up at a spot premium when the flexibility clause allows, calls on the emergency source, serves demand from stock and absorbs any shortfall. The formulation is a two-stage mixed-integer stochastic program with two binaries per supplier, solved to optimality. Three choices in the design shape the results. Shocks come from independent global, regional and supplier-specific renewal processes, so pairwise outage correlations are an output of the environment, not a free parameter. Qualification charges and volume discounts enter the first stage, so the width of the base has an interior optimum. Resilience is a vector: expected cost, the 95\% conditional value-at-risk (CVaR), fill rate, stockout probability, time-to-survive and time-to-recover. Every policy is evaluated on 3{,}000 "independently simulated years drawn with a seed that differs from the optimisation sample.
+
+Four results follow.
+\begin{enumerate}
+\item \textbf{The gain from another source rises and then falls with supplier reliability.} With $n$ sources, common-cause probability $u$ and equal shares, expected shortage cost is $bD[u+m-1u)v^{n}]$, so the $n$-ths source adds $bD(1-u)v^{n-1}(1-v)$. The marginal value rises in $v$ to $v=(n-1)/n$, falls after that, and shrinks as $u$ rises. A source in a new region adds $(1-u)w(1-w)(1-v)_{2}$ in joint-failure probability.
+\item \textbf{HHI can mislead}. Portfolio with equal HHI can differ in joint-failure probability because HHI ignores correlation. The matching scalar is $\esc=1/\mathbf{s}^{\top}\Gamma\mathbf{s}$, where $\Gamma$ collects outage correlations and $\mathbf{s}$ the volume shares. Under independent shocks ESC equals $1/HHI$. A new source raises ESC if and only if $\mathbf{s}^{\top}\mathbf{r}<\athbf{s}^{\top}\Gamma\mathbf{s}$,
+
+\item \textbf{The cheapest portfolio is often the most fragile}. Two Chinese sources cost USD 37.4m, with HHI 0.60 and ESC 1.06. The four-source archetype, which adds Korea, Taiwan and the United States, costs 8.4\% more in expectation and cuts CVaR_95 by 13.5\%. The mean-optimal draw uses one to four sources with ESC between 1.00 and 1.23 across optimisation samples. In every seed and sample-size check, a diversified policy has a lower tail than a concentrated one.
+
+\item \textbf{Resilience is cheap up to a point and costly past it}. Moving from the mean-optimal draw to the risk-aware four-source policy at $lambda=0.2$ adds 0.8\% to expected cost and removes 19.8W	Of the tail. A small ambiguity radius ($\epsilon=0.1$) gives a comparable tail reduction with no expected-cost penalty. Pushing to all six sources raises expected cost by 38\%, while CVaR_95 is worse than at four sources.
+
+\end{enumerate}
+
+The paper contributes to four literatures. In the analytical work on unreliable supply \citep{anupindi1993,dada2007,babich2007,tomlin2006,wang2010,federgruen2009,silbermayr2016,snyder2016}, it characterises which additions create value in terms of correlation rather than count, shows that the marginal value of a source is not monotone in reliability, and derives a closed-form threshold between cross-region sourcing and inventory. The measurement literature \citep{simchi-levi2014,hosseini2019,resiliencemetrics2024,luecker2025} gains ESC: HHI is the independent-shock special case, the two measures can disagree across risk environments, and the marginal value of a new source has a simple correlation-weighted sign. Applied to UN Comtrade import data, ESC adds a test for the empirical work on concentration and resilience \citep{hendricks2005,polyviou2023,jiang2023,stevens2024,namdar2025}, because it shows rank reversals relative to HHI. For resilient network design and robust optimisation \citep{sawik2014,sawik2022,azad2019,klibi2013,wasserstein2026ssao,correlatedyield2021}, the paper generates correlation from a shock process, optimises portfolio and buffers jointly, evaluates every policy on an independent tail sample, and reports operating-rule and surrogate comparisons in the supplement.
+
+Section~\ref{sec:lit} reviews the literature. Section~\ref{sec:model} sets out the model and Section~\ref{sec:theory} states the analytical results, with proofs in \suppsection{S1}{app:proofs}. Section~\ref{sec:data} describes the data and Section~\ref{sec:results} reports the computational study. Section~\ref{sec:rule} gives a practical decision rule with a worked example on import data, Section~\ref{sec:discussion} discusses when concentration is the right answer, Section~\ref{sec:limits} states the limits, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related literature}\label{sec:lit}
+
+The evidence base is a curated table of 214 studies (\texttt{literature/matrix.csv}), assembled from publisher records to cover six streams. It is an evidence map, not a PRISMA census.
+
+\subsection{Unreliable suppliers and correlated disruption}
+
+The supply-risk literature studies how a buyer should treat suppliers that differ in cost and reliability. \citet{anupindi1993} compares single and multiple sourcing with random yields. \citet{parlar1991} adds random availability to lot sizing. \citet{dada2007} and \citet{babich2007} let an unreliable supplier deliver a random fraction of the order; \citet{tomlin2006} shows that inventory and a second supplier are substitutes; \citet{tomlin2005} and \citet{wang2010} extend the analysis to mix flexibility and random capacity; \citet{federgruen2009} and \citet{silbermayr2016} add general supply risks, learning and auditing; \citet{meena2011,meena2013} study the number of suppliers under quantity discounts; \citet{snyder2016} reviews the field. In these models suppliers fail independently. Correlation appears through the regional and global scenarios of \citet{sawik2014,sawik2022}, the graphical models of \citet{azad2019}, the codependent dual-sourcing option of \citet{yang2012}, and the correlated yields of \citet{correlatedyield2021}. What is missing is a threshold that says when crossing a correlation boundary beats holding inventory.
+
+\subsection{Resilience measurement and robust optimisation}
+
+Resilience means the ability to absorb, adapt and recover \citep{sheffi2005,chopra2004,craighead2007,hosseini2019,ivanov2020viable}; it is separate from robustness and long-run viability \citep{ivanov2022viable,dolgui2020ripple}. \citet{simchi-levi2014} popularised time-to-recover and time-to-survive; \citet{klibi2013} generate scenarios with duration and recovery; recent reviews find hundreds of metrics and many indirect proxies \citep{resiliencemetrics2024}. \citet{luecker2025} ask which levers are dedicated to resilience rather than dual purpose. The tools we use are sample average approximation \citep{kleywegt2002}, CVaR \citep{rockafellar2000,artzner1999} and distributionally robust optimisation with moment, $\phi$-divergence and Wasserstein sets \citep{delage2010,bental2013,mohajerin2018}, applied to resilient supplier selection \citep{wasserstein2026ssao}, dual-sourcing inventory \citep{wasserstein2024dual} and mitigation--recovery investment \citep{wasserstein2022recovery}. We use $\epsilon$-contamination because its worst-case expectation is $(1-\epsilon)\E_{\hat P}[C]+\epsilon\max_s C_s$ and the model stays a mixed-integer linear program.
+
+\subsection{Network exposure, empirical evidence and positioning}
+
+Production-network studies trace shocks through firm linkages \citep{carvalho2021,barrot2016,inoue2019,inoue2023,kashiwagi2021,baldwin2022} and analyse whether policy should promote diversification or reshoring \citep{grossman2023}. Policy work measures import concentration with HHI \citep{oecd2023semiconductors,oecd2025review,jrc2025}. Firm-level evidence is mixed, as the introduction notes. Together they show that exposure is a property of the network and its geography, not of a supplier count.
+
+\begin{table}[htbp]\centering\small
+\caption{Positioning relative to the closest strands. \checkmark{} = addressed; \textendash{} = not addressed; partial = partly addressed. The table shows that no existing strand combines generated correlation, joint portfolio and buffer optimisation, out-of-sample tail evaluation and closed-form thresholds.}\label{tab:gap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & Correlation & Correlation & Portfolio & Inventory & Out-of-sample & Closed-form \\
+ & modelled & endogenous & optimised & emergency & tail evaluation & threshold \\
+\midrule
+Unreliable-supplier newsvendor \citep{dada2007,tomlin2006,wang2010} & \textendash & \textendash & partial & \checkmark & \textendash & \checkmark\\
+Correlated yields \citep{correlatedyield2021} & \checkmark & \textendash & \checkmark & \textendash & \textendash & \checkmark\\
+Regional/global scenarios \citep{sawik2014,sawik2022} & \checkmark & \checkmark & \checkmark & \checkmark & \textendash & \textendash\\
+Wasserstein DRO sourcing \citep{wasserstein2026ssao} & partial & \textendash & \checkmark & \checkmark & \textendash & \textendash\\
+Empirical concentration \citep{polyviou2023,jiang2023} & \textendash & \textendash & \textendash & \textendash & n/a & \textendash\\
+\textbf{This paper} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:gap} places the contribution. Some models have correlation but no economic threshold. Others have thresholds but assume independent suppliers. Empirical work has neither an explicit loss model nor an ex-ante portfolio rule. This paper generates correlation, optimises portfolio and buffers together, evaluates out of sample on the tail, and gives closed forms for the comparative statics.
+
+\section{Model}\label{sec:model}
+
+\subsection{Primitives and the disruption process}
+
+A focal manufacturer procures one critical input over a horizon of $T$ weeks. A set $\mathcal{I}=\{1,\dots,N\}$ of potential suppliers is partitioned into regions $\mathcal{R}$; supplier $i$ belongs to region $r(i)$. Each supplier has a contracted unit price $c_i$ for the first volume block, a weekly capacity $K_i$, a nominal lead time $\ell_i$, a fixed qualification cost $f_i$, a discount break quantity $Q^b_i$ and a discount factor $\delta_i$ that applies to volume above $Q^b_i$. Demand in week $t$ is $D_t$, a stationary log-normal AR(1) process with mean $\mu$ and coefficient of variation $\sigma_D$. Table~\ref{tab:calib} gives the baseline parameter values. Three independent renewal processes generate disruptions.
+
+\begin{definition}[Shock process]\label{def:shock}
+At the start of each week, a \emph{global} shock starts with probability $p_g$, a \emph{regional} shock in region $r$ starts with probability $p_r$, and a \emph{supplier-specific} shock for supplier $i$ starts with probability $p_i$. A shock that starts in week $t$ has duration $\tau$ drawn uniformly from $[\underline\tau,\overline\tau]$ and severity $\sigma$ drawn from a distribution on $(0,1]$. Supplier $i$'s available capacity in week $t$ is
+\begin{equation}
+A_{it} = K_i\Big(1-\max\big\{G_t\sigma_g,\; R_{r(i),t}\sigma_r,\; I_{it}\sigma_i\big\}\Big)^{+},
+\end{equation}
+where $G_t,R_{rt},I_{it}\in\{0,1\}$ indicate active shocks. The realised lead time for an order placed with $i$ in week $t$ is $\ell_{it}=\ell_i+\xi_{it}+\Delta_{it}$, with $\xi$ a lead-time jitter and $\Delta\ge0$ an additional delay when the supplier is impaired.
+\end{definition}
+
+The correlation between two suppliers' outage indicators is
+\begin{equation}
+\rho_{ij}=\frac{\Pr(\text{both down})-\pi_i\pi_j}{\sqrt{\pi_i(1-\pi_i)\pi_j(1-\pi_j)}},
+\end{equation}
+with $\pi_i=\Pr(A_{it}<K_i/2)$. It is a function of $(p_g,p_r,p_i,\sigma)$ and the regional assignment, not a dial. Same-region suppliers inherit the regional hazard and move together closely. Suppliers in different regions share only the global shock. In the calibrated instance the implied correlation is 0.87 for the two Chinese suppliers, 0.90 for the two East Asian suppliers and 0.36 between a Chinese and a Korean supplier (Figure~\ref{fig:corr}).
+
+\subsection{Decision problem}
+
+The firm chooses $(\alpha,\mathbf{x},B,R)$ in the first stage. The vector $\alpha$ with entries $\alpha_i\in\{0,1\}$ is an engagement indicator, $\mathbf{x}=(x_i)$ is contracted weekly volume, $B$ is the inventory buffer and $R$ is reserved emergency capacity. Contracted volume is priced with an incremental discount: $x_i=x_i^1+x_i^2$ with $0\le x_i^1\le Q^b_i$, $x_i^2\le(K_i-Q^b_i)\beta_i$, and $x_i^1\ge Q^b_i\beta_i$ for a binary $\beta_i\le\alpha_i$, giving cost $c_ix_i^1+c_i(1-\delta_i)x_i^2$ per week. The first-stage cost is
+\begin{equation}
+\Phi=\sum_i\Big[f_i\alpha_i+T\big(c_ix_i^1+c_i(1-\delta_i)x_i^2\big)\Big]+(\bar c+c^B)B+c_RR,
+\end{equation}
+where $\bar c$ is the mean purchase price (the buffer must be bought, not merely held), $c^B$ is its carrying charge over the horizon, and $c_R$ is the reservation charge per unit of $R$.
+
+For scenario $s$ and week $t$, the recourse is $(y_{st},e_{st},z_{st},u_{st},I_{st})$: draws on contract, in-season top-ups, emergency purchases, unmet demand and ending inventory. Flow balance and the technical constraints are
+\begin{align}
+I_{st} &= I_{s,t-1}+\sum_i\big[\text{arrivals of }(y+e)Vâig]_{st i}+\textstyle\sum_i\mathbb{1}_{t<\ell_i}x_i + z_{st}+u_{st}-D_{st}, \label{eq:bal}\\
+y_{sti}+e_{sti}&\le A_{sti}, \qquad y_{sti}\le x_i, \qquad e_{sti}\le \phi\, x_i, \label{eq:flex}\\
+z_{st}&\le \min\{R,\,A^{e}_{st}\}, \qquad u_{st}\le D_{st}, \qquad I_{st}\ge0. \label{eq:em}
+\end{align}
+Constraint \eqref{eq:flex} is the flexibility clause: a supplier delivers at most a fraction $\phi$ above the contracted volume, and charges the spot premium $c_i\pi^{\text{spot}}$ on that top-up. Constraint \eqref{eq:em} caps emergency purchases at the reserved option and at the emergency source's realised capacity. That capacity falls during global shocks, because in a systemic shortage all firms call the same spot market. The per-scenario recourse cost is
+\begin{equation}
+C_s=\sum_{t}\Big[\sum_i c_i\pi^{\text{spot}}e_{sti}+c_e z_{st}+h I_{st}+b u_{st}\Big],
+\end{equation}
+where $b$ is the lost margin per unit, $h$ the weekly holding cost and $c_e$ the emergency unit price.
+
+\subsection{Objective and solution protocol}
+
+The decision maker minimises
+\begin{equation}
+min_{\alpha,\mathbf{x},B,R} \space \space (1-\lambda)\space\Psi+\lambda\space\text{CVaR}_{\gamma}\big[\Phi+C_s\bgi],\quad\lambda\space\Psi=(1-\epsilon)\E_{\hat P}\big[\Phi+C_s\big]+\epsilon\max_s\big(\Phi+C_s\big],
+\label{sqa}
+End of paper text.
